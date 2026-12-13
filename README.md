@@ -1,10 +1,10 @@
-# Mozaic
+![Mozaic](docs/mozaic-cover.png)
 
 A self-hosted workspace with a Romanian interface for phone and desktop. Live tiles show information before you open an app. The desktop brings your calendar, tasks, files and spreadsheet into the same session.
 
-<img src="docs/azi-mobil.jpg" width="260" alt="Azi on a phone showing a meeting at 09:30 and a ten-minute task">
-
 ## Try a short work session
+
+<img src="docs/azi-mobil.jpg" width="260" alt="Azi on a phone showing a meeting at 09:30 and a ten-minute task">
 
 1. Switch to **Birou** and open **Azi**. Add a meeting half an hour from now.
 2. Add a short task and a longer one. Check which task fits before the meeting with a buffer.
