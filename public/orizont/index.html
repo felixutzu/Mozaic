@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ro" class="oz">
+<head>
+<base href="/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#0d1020">
+<meta name="color-scheme" content="dark light">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Orizont</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="orizont/orizont.css?v=2">
+</head>
+<body>
+<div id="device">
+  <div id="status"><span id="st-left"></span><span id="st-time"></span></div>
+
+  <!-- Ecran de blocare -->
+  <section id="lock">
+    <div class="lock-bg"></div>
+    <div class="lock-clock">
+      <div id="lk-time">00:00</div>
+      <div id="lk-day"></div>
+      <div id="lk-date"></div>
+    </div>
+    <div id="lk-hint">glisează în sus pentru a debloca</div>
+    <form id="login" class="hidden" autocomplete="on">
+      <h2>conectare</h2>
+      <label>utilizator<input id="lg-user" autocomplete="username" autocapitalize="none" spellcheck="false"></label>
+      <label>parolă<input id="lg-pass" type="password" autocomplete="current-password"></label>
+      <div id="lg-err"></div>
+      <button class="btn">intră</button>
+    </form>
+  </section>
+
+  <!-- Ecran de start + lista de aplicații -->
+  <section id="home" class="hidden">
+    <div class="page" id="start">
+      <div id="tiles"></div>
+      <button id="to-list" class="round" aria-label="toate aplicațiile"></button>
+    </div>
+    <div class="page" id="list">
+      <div class="list-head"><button id="to-start" class="round" aria-label="înapoi la start"></button></div>
+      <div id="applist"></div>
+    </div>
+  </section>
+
+  <!-- Aplicațiile deschise -->
+  <div id="apps"></div>
+  <div id="layers"></div>
+
+  <nav id="nav" class="hidden">
+    <button id="nv-back" aria-label="înapoi"></button>
+    <button id="nv-home" aria-label="start"></button>
+    <button id="nv-tasks" aria-label="aplicații deschise"></button>
+  </nav>
+</div>
+<audio id="audio" preload="metadata"></audio>
+<script src="vendor/xterm.js"></script>
+<script src="vendor/addon-fit.js"></script>
+<link rel="stylesheet" href="vendor/xterm.css">
+<script src="lib/diag.js"></script>
+<script src="app.js"></script>
+<script src="lib/remote-browser.js"></script>
+<script src="lib/extrem.js"></script>
+<script src="apps/browser.js"></script>
+<script src="apps/ceas.js" onerror="console.warn('lipsește ceas')"></script>
+<script src="apps/vremea.js"></script>
+<script src="apps/jocuri.js" onerror="console.warn('lipsește jocuri')"></script>
+<script src="apps/fundal.js" onerror="console.warn('lipsește fundal')"></script>
+<script src="apps/legaturi.js" onerror="console.warn('lipsește legaturi')"></script>
+<script src="apps/unelte.js" onerror="console.warn('lipsește unelte')"></script>
+<script src="apps/paza.js" onerror="console.warn('lipsește paza')"></script>
+<script src="apps/agenda.js" onerror="console.warn('lipsește agenda')"></script>
+<script src="apps/lume.js" onerror="console.warn('lipsește lume')"></script>
+<script src="apps/media2.js" onerror="console.warn('lipsește media2')"></script>
+<script src="apps/harta.js" onerror="console.warn('lipsește harta')"></script>
+<script src="apps/senzori.js" onerror="console.warn('lipsește senzori')"></script>
+<script src="apps/creativ.js" onerror="console.warn('lipsește creativ')"></script>
+<script src="apps/cunoastere.js" onerror="console.warn('lipsește cunoastere')"></script>
+<script src="apps/cer2.js" onerror="console.warn('lipsește cer2')"></script>
+<script src="apps/planeta.js" onerror="console.warn('lipsește planeta')"></script>
+<script src="apps/centru.js" onerror="console.warn('lipsește centru')"></script>
+<script src="apps/biblioteca.js" onerror="console.warn('lipsește biblioteca')"></script>
+<script src="apps/audiocarti.js" onerror="console.warn('lipsește audiocarti')"></script>
+<script src="apps/utile2.js" onerror="console.warn('lipsește utile2')"></script>
+<script src="apps/viata.js" onerror="console.warn('lipsește viata')"></script>
+<script src="apps/jocuri2.js" onerror="console.warn('lipsește jocuri2')"></script>
+<!-- runda3 -->
+<script src="apps/arhive.js" onerror="console.warn('lipsește arhive')"></script>
+<script src="apps/servicii.js" onerror="console.warn('lipsește servicii')"></script>
+<script src="apps/unelte2.js" onerror="console.warn('lipsește unelte2')"></script>
+<script src="apps/foto.js" onerror="console.warn('lipsește foto')"></script>
+<script src="apps/arcade.js" onerror="console.warn('lipsește arcade')"></script>
+<script src="apps/voce.js" onerror="console.warn('lipsește voce')"></script>
+<script src="apps/vizualizare.js" onerror="console.warn('lipsește vizualizare')"></script>
+<script src="apps/asistent.js" onerror="console.warn('lipsește asistent')"></script>
+<script src="apps/torente.js" onerror="console.warn('lipsește torente')"></script>
+<script src="orizont/orizont.js?v=2"></script>
+</body>
+</html>

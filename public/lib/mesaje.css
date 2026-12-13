@@ -1,0 +1,126 @@
+/* ===== Bara de sus: mai înaltă, mai ușor de atins (atingi oriunde = meniul de sus) ===== */
+#status { height: 34px !important; padding: 0 10px 0 14px; gap: 8px; }
+#status::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 12px; }          /* zonă de prindere invizibilă sub bară */
+#status::before { content: ''; position: absolute; left: 50%; bottom: 3px; width: 36px; height: 4px; margin-left: -18px; border-radius: 2px;
+  background: currentColor; opacity: .28; pointer-events: none; }
+#st-time { font-variant-numeric: tabular-nums; }
+#msgbtn { position: relative; height: 28px; min-width: 40px; padding: 0 9px; border-radius: 14px; display: flex; align-items: center; justify-content: center; gap: 4px;
+  background: rgba(127,127,127,.22); color: inherit; margin-left: auto; transition: transform .15s, background .2s; }
+#msgbtn svg { width: 17px; height: 17px; }
+#msgbtn b { font-size: 12px; font-weight: 700; }
+#msgbtn b:empty { display: none; }
+#msgbtn.has { background: var(--accent); color: #fff; animation: mzPulse 2.4s ease-in-out infinite; }
+#msgbtn:active { transform: scale(.9); }
+#fsbtn { height: 28px !important; border-radius: 14px !important; }
+#status #fsbtn + #msgbtn, #status #msgbtn { margin-left: auto; }
+#status #fsbtn { margin-left: auto; }
+#status #fsbtn:not(.gone) + #msgbtn { margin-left: 0; }
+@keyframes mzPulse { 50% { box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 30%, transparent); } }
+.app-head, .app > .app-body:first-child { scroll-margin-top: 34px; }
+
+/* ===== Banner mesaj nou, cu „răspunde” direct ===== */
+.mzb { position: absolute; top: calc(env(safe-area-inset-top, 0px) + 8px); left: 8px; right: 8px; z-index: 96; max-width: 520px; margin: 0 auto;
+  background: #1f1f1f; color: #fff; border-radius: 16px; padding: 12px 12px 8px; box-shadow: 0 12px 40px rgba(0,0,0,.55), inset 0 0 0 1px rgba(255,255,255,.08);
+  animation: mzbIn .32s cubic-bezier(.2,.9,.2,1.1); transition: transform .25s, opacity .25s; touch-action: pan-x; }
+.light .mzb { background: #fff; color: #111; box-shadow: 0 12px 40px rgba(0,0,0,.25), inset 0 0 0 1px rgba(0,0,0,.08); }
+.mzb.bye { transform: translateY(-120%); opacity: 0; }
+@keyframes mzbIn { from { transform: translateY(-110%); opacity: 0; } }
+.mzb-top { display: flex; gap: 10px; align-items: center; cursor: pointer; }
+.mzb-tx { display: flex; flex-direction: column; min-width: 0; }
+.mzb-tx b { font-size: 15px; font-weight: 600; }
+.mzb-tx span { font-size: 14px; opacity: .85; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.mzb-act { display: flex; gap: 6px; margin-top: 8px; }
+.mzb-act button { flex: 1; min-height: 38px; border-radius: 10px; background: rgba(127,127,127,.2); font-size: 14px; color: inherit; }
+.mzb-act button.acc, .mzb-act button:first-child { background: var(--accent); color: #fff; }
+.mzb-act button[aria-label] { flex: 0 0 44px; display: grid; place-items: center; }
+.mzb-act button svg { width: 18px; height: 18px; }
+.mzb-reply { display: none; gap: 6px; margin-top: 8px; }
+.mzb.rep .mzb-reply { display: flex; }
+.mzb.rep .mzb-act { display: none; }
+.mzb-in { flex: 1; min-width: 0; min-height: 42px; border-radius: 21px; border: 0; padding: 0 14px; font: inherit; font-size: 15px; background: rgba(127,127,127,.2); color: inherit; outline: none; }
+.mzb-send, .mzc-send { width: 44px; height: 44px; flex: none; border-radius: 50%; background: var(--accent); color: #fff; display: grid; place-items: center; }
+.mzb-send svg, .mzc-send svg { width: 20px; height: 20px; }
+
+/* ===== Avatar ===== */
+.mz-av { position: relative; width: 40px; height: 40px; flex: none; border-radius: 50%; display: grid; place-items: center; color: #fff; font-size: 18px; font-weight: 600; }
+.mz-av.grp { background: #555; }
+.mz-av.grp svg { width: 22px; height: 22px; }
+.mz-av i.on { position: absolute; right: -1px; bottom: -1px; width: 12px; height: 12px; border-radius: 50%; background: #3ddc84; box-shadow: 0 0 0 2px var(--bg, #000); }
+
+/* ===== Panoul de mesaje (din bara de sus, peste orice aplicație) ===== */
+#mzc-panel { position: absolute; inset: 0; z-index: 90; background: var(--bg, #000); animation: mzpIn .28s cubic-bezier(.2,.9,.2,1); display: flex; flex-direction: column; }
+#mzc-panel.bye { transform: translateY(-100%); transition: transform .22s ease-in; }
+@keyframes mzpIn { from { transform: translateY(-40px); opacity: 0; } }
+.light #mzc-panel { background: #fff; }
+@media (min-width: 900px) { #mzc-panel { left: auto; width: 440px; box-shadow: -20px 0 60px rgba(0,0,0,.5); border-left: 1px solid rgba(127,127,127,.2); } }
+.mzc { display: flex; flex-direction: column; min-height: 0; flex: 1; }
+.mzc-app { display: flex; flex-direction: column; height: 100%; padding: 0 !important; }
+.mzc-body { display: flex; flex-direction: column; flex: 1; min-height: 0; padding-top: calc(34px + env(safe-area-inset-top, 0px)); }
+.mzc-head { display: flex; align-items: center; gap: 8px; padding: 6px 10px 10px 16px; }
+.mzc-tt { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.mzc-tt b { font-size: 30px; font-weight: 300; letter-spacing: -.5px; line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mzc-tt span { font-size: 13px; opacity: .65; }
+.mzc-hr { display: flex; gap: 4px; }
+.mzc-ib { width: 44px; height: 44px; flex: none; border-radius: 50%; display: grid; place-items: center; color: inherit; }
+.mzc-ib svg { width: 22px; height: 22px; }
+.mzc-ib.on { background: var(--accent); color: #fff; }
+.mzc-ib:active { background: rgba(127,127,127,.25); }
+.mzc-ppl { display: flex; gap: 6px; overflow-x: auto; padding: 2px 12px 12px; scrollbar-width: none; flex: none; }
+.mzc-p { display: flex; flex-direction: column; align-items: center; gap: 5px; width: 64px; flex: none; font-size: 12px; color: inherit; }
+.mzc-p .mz-av { width: 52px; height: 52px; font-size: 22px; }
+.mzc-p span:last-child { max-width: 64px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mzc-list { flex: 1; overflow-y: auto; padding: 0 6px 20px; }
+.mzc-it { width: 100%; display: flex; align-items: center; gap: 12px; padding: 10px; border-radius: 12px; text-align: left; color: inherit; }
+.mzc-it:active { background: rgba(127,127,127,.15); }
+.mzc-it-tx { flex: 1; min-width: 0; position: relative; }
+.mzc-it .r1 { display: flex; align-items: baseline; gap: 6px; }
+.mzc-it .r1 b { font-size: 16px; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mzc-it .r1 em { font-style: normal; font-size: 11px; padding: 1px 6px; border-radius: 6px; background: rgba(127,127,127,.25); }
+.mzc-it .r1 small { margin-left: auto; font-size: 12px; opacity: .6; flex: none; }
+.mzc-it .r2 { display: block; font-size: 14px; opacity: .65; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-right: 30px; }
+.mzc-it.un .r2 { opacity: 1; font-weight: 600; }
+.mzc-it.un .r1 small { color: var(--accent); opacity: 1; }
+.mzc-n { position: absolute; right: 0; bottom: 0; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 11px; background: var(--accent); color: #fff; font-style: normal; font-size: 12px; font-weight: 700; display: grid; place-items: center; }
+.mzc-empty { text-align: center; opacity: .6; padding: 30px 24px; line-height: 1.5; font-size: 14px; }
+.mzc-load { flex: 1; display: grid; place-items: center; }
+.mzc-msgs { flex: 1; overflow-y: auto; padding: 8px 12px 6px; display: flex; flex-direction: column; gap: 3px; overscroll-behavior: contain; }
+.mzc-day { align-self: center; font-size: 12px; opacity: .6; margin: 12px 0 6px; padding: 3px 10px; border-radius: 10px; background: rgba(127,127,127,.15); }
+.mzc-m { max-width: min(78%, 520px); align-self: flex-start; background: rgba(127,127,127,.2); border-radius: 18px 18px 18px 6px; padding: 8px 12px 6px; position: relative; word-wrap: break-word; user-select: text; }
+.mzc-m.me { align-self: flex-end; background: var(--accent); color: #fff; border-radius: 18px 18px 6px 18px; }
+.mzc-m.in { animation: mzmIn .25s cubic-bezier(.2,.9,.2,1.2); }
+@keyframes mzmIn { from { transform: translateY(10px) scale(.96); opacity: 0; } }
+.mzc-m .who { display: block; font-size: 12px; font-weight: 600; margin-bottom: 2px; }
+.mzc-m .tx { font-size: 15px; line-height: 1.38; white-space: pre-wrap; }
+.mzc-m .tx a { color: inherit; text-decoration: underline; }
+.mzc-m .t { display: block; text-align: right; font-size: 11px; opacity: .65; margin-top: 2px; }
+.mzc-img { display: block; max-width: 100%; max-height: 300px; border-radius: 12px; margin: 2px 0 4px; cursor: zoom-in; }
+.mzc-file { display: flex; align-items: center; gap: 8px; color: inherit; text-decoration: none; padding: 4px 0; }
+.mzc-file svg { width: 26px; height: 26px; }
+.mzc-file small { display: block; opacity: .7; font-size: 12px; }
+.mzc-typing, .mzc-seen { font-size: 12px; opacity: 0; padding: 0 16px; height: 0; transition: opacity .2s; }
+.mzc-typing.on { opacity: .7; height: 18px; }
+.mzc-seen:not(:empty) { opacity: .6; height: 16px; text-align: right; }
+.mzc-in { display: flex; align-items: flex-end; gap: 6px; padding: 8px 10px calc(10px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid rgba(127,127,127,.18); }
+.mzc-ta { flex: 1; min-width: 0; resize: none; min-height: 44px; max-height: 140px; border-radius: 22px; border: 0; padding: 11px 16px; font: inherit; font-size: 16px; line-height: 1.35;
+  background: rgba(127,127,127,.18); color: inherit; outline: none; }
+.mzc-ta:focus { box-shadow: inset 0 0 0 2px var(--accent); }
+#apps .mzc-body { padding-top: 6px; }
+
+/* ===== Placa Mesaje ===== */
+.mzt { display: flex; flex-direction: column; gap: 4px; width: 100%; height: 100%; padding: 10px 12px 28px; box-sizing: border-box; justify-content: flex-end; }
+.mzt-who { font-size: 15px; font-weight: 600; display: flex; gap: 6px; align-items: center; }
+.mzt-who i { font-style: normal; font-size: 12px; background: #fff; color: #0078d7; border-radius: 9px; padding: 0 6px; }
+.mzt-tx { font-size: 14px; opacity: .9; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.mzt-row { display: flex; gap: 6px; margin-top: 4px; }
+.mzt-in { flex: 1; min-width: 0; height: 38px; border-radius: 19px; border: 0; padding: 0 12px; font: inherit; font-size: 14px; background: rgba(255,255,255,.22); color: #fff; outline: none; }
+.mzt-in::placeholder { color: rgba(255,255,255,.75); }
+.mzt-s { width: 100%; height: 100%; display: grid; place-items: center; }
+.mzt-s svg { width: 40%; height: 40%; }
+.mzt-n { position: absolute; right: 8px; bottom: 6px; font-size: 18px; font-weight: 600; }
+
+/* ===== Centrul de notificări: ștergere ușoară ===== */
+.cn-note { position: relative; padding-right: 46px !important; touch-action: pan-y; transition: transform .2s, opacity .2s; }
+.cn-note .cn-x { position: absolute; right: 2px; top: 50%; margin-top: -22px; width: 44px; height: 44px; display: grid; place-items: center; opacity: .7; border-radius: 50%; color: inherit; }
+.cn-note .cn-x svg { width: 18px; height: 18px; }
+.cn-note.gone { transform: translateX(110%); opacity: 0; }
+.cn-q.dnd.on { background: #d24726 !important; }

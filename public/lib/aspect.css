@@ -1,0 +1,280 @@
+/* Mozaic — aspect: tokenuri comune pentru scris, așezare, densitate și mișcare (un singur loc),
+   încadrarea textului pe plăci (container queries, zonă rezervată pentru etichetă, line-clamp, scrim, contrast).
+   Setările (Setări → aspect) pun atribute pe <html>: data-font, data-text, data-dens, data-asezare, data-titluri, data-anim. */
+
+/* ---------- Fonturi găzduite local (vendor/fonts) ---------- */
+@font-face { font-family: "MZ Selawik"; font-weight: 200 300; font-display: swap; src: url(../vendor/fonts/selawik/selawkl.woff2) format("woff2"); }
+@font-face { font-family: "MZ Selawik"; font-weight: 350; font-display: swap; src: url(../vendor/fonts/selawik/selawksl.woff2) format("woff2"); }
+@font-face { font-family: "MZ Selawik"; font-weight: 400 500; font-display: swap; src: url(../vendor/fonts/selawik/selawk.woff2) format("woff2"); }
+@font-face { font-family: "MZ Selawik"; font-weight: 600; font-display: swap; src: url(../vendor/fonts/selawik/selawksb.woff2) format("woff2"); }
+@font-face { font-family: "MZ Selawik"; font-weight: 700 900; font-display: swap; src: url(../vendor/fonts/selawik/selawkb.woff2) format("woff2"); }
+@font-face { font-family: "MZ Nunito"; font-weight: 200 300; font-display: swap; src: url(../vendor/fonts/nunito/nunito-latin-300-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "MZ Nunito"; font-weight: 200 300; font-display: swap; src: url(../vendor/fonts/nunito/nunito-latin-ext-300-normal.woff2) format("woff2"); unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "MZ Nunito"; font-weight: 400 500; font-display: swap; src: url(../vendor/fonts/nunito/nunito-latin-400-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "MZ Nunito"; font-weight: 400 500; font-display: swap; src: url(../vendor/fonts/nunito/nunito-latin-ext-400-normal.woff2) format("woff2"); unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "MZ Nunito"; font-weight: 600; font-display: swap; src: url(../vendor/fonts/nunito/nunito-latin-600-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "MZ Nunito"; font-weight: 600; font-display: swap; src: url(../vendor/fonts/nunito/nunito-latin-ext-600-normal.woff2) format("woff2"); unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "MZ Nunito"; font-weight: 700 900; font-display: swap; src: url(../vendor/fonts/nunito/nunito-latin-700-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "MZ Nunito"; font-weight: 700 900; font-display: swap; src: url(../vendor/fonts/nunito/nunito-latin-ext-700-normal.woff2) format("woff2"); unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "MZ Source Serif"; font-weight: 200 300; font-display: swap; src: url(../vendor/fonts/source-serif/source-serif-4-latin-300-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "MZ Source Serif"; font-weight: 200 300; font-display: swap; src: url(../vendor/fonts/source-serif/source-serif-4-latin-ext-300-normal.woff2) format("woff2"); unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "MZ Source Serif"; font-weight: 400 500; font-display: swap; src: url(../vendor/fonts/source-serif/source-serif-4-latin-400-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "MZ Source Serif"; font-weight: 400 500; font-display: swap; src: url(../vendor/fonts/source-serif/source-serif-4-latin-ext-400-normal.woff2) format("woff2"); unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "MZ Source Serif"; font-weight: 600 900; font-display: swap; src: url(../vendor/fonts/source-serif/source-serif-4-latin-600-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "MZ Source Serif"; font-weight: 600 900; font-display: swap; src: url(../vendor/fonts/source-serif/source-serif-4-latin-ext-600-normal.woff2) format("woff2"); unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "MZ JetBrains Mono"; font-weight: 100 500; font-display: swap; src: url(../vendor/fonts/jetbrains-mono/jetbrains-mono-latin-400-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "MZ JetBrains Mono"; font-weight: 100 500; font-display: swap; src: url(../vendor/fonts/jetbrains-mono/jetbrains-mono-latin-ext-400-normal.woff2) format("woff2"); unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "MZ JetBrains Mono"; font-weight: 600 900; font-display: swap; src: url(../vendor/fonts/jetbrains-mono/jetbrains-mono-latin-600-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "MZ JetBrains Mono"; font-weight: 600 900; font-display: swap; src: url(../vendor/fonts/jetbrains-mono/jetbrains-mono-latin-ext-600-normal.woff2) format("woff2"); unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+/* ---------- Tokenuri ---------- */
+:root {
+  /* scris */
+  --f-metro: "MZ Selawik", "Segoe UI", "Segoe UI Variable", "Noto Sans", system-ui, sans-serif;
+  --f-modern: "MZ Inter", "Inter", system-ui, sans-serif;
+  --f-rotunjit: "MZ Nunito", "Nunito", system-ui, sans-serif;
+  --f-clasic: "MZ Source Serif", "Source Serif 4", Georgia, "Noto Serif", serif;
+  --f-mono: "MZ JetBrains Mono", "JetBrains Mono", ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace;
+  --ts: 1;                       /* mărimea textului (mic .9 · normal 1 · mare 1.15 · foarte mare 1.3) */
+  --t-min: 11px;                 /* cel mai mic text lizibil; fit-text nu coboară sub el */
+  --t-lbl: 13px; --t-small: 13px; --t-mid: 18px; --t-big: 44px;
+  --w-title: 300; --w-big: 300;
+  --title-case: lowercase;       /* titluri Metro cu litere mici; „normale” = none */
+  --lh: 1.25;
+  /* densitate */
+  --pad: 10px; --lbl-x: 8px; --lbl-b: 6px;
+  /* mișcare: durate și curbe, într-un singur loc. --mk = 0 când animațiile sunt oprite */
+  --mk: 1;
+  --d-xs: calc(90ms * var(--mk)); --d-s: calc(160ms * var(--mk)); --d-m: calc(280ms * var(--mk)); --d-l: calc(520ms * var(--mk)); --d-xl: calc(800ms * var(--mk));
+  --e-out: cubic-bezier(.2, .8, .2, 1);      /* intrări (Metro „exponential out”) */
+  --e-in: cubic-bezier(.4, 0, 1, 1);         /* ieșiri */
+  --e-spring: cubic-bezier(.2, 1.25, .35, 1);
+  --e-std: cubic-bezier(.4, 0, .2, 1);
+  --stagger: 30ms;               /* decalajul cascadei de plăci */
+  --pivot-lag: 50ms;             /* conținutul pivotului vine după titlu */
+}
+html[data-font="metro"] { --font: var(--f-metro); }
+html[data-font="modern"] { --font: var(--f-modern); --w-title: 300; }
+html[data-font="rotunjit"] { --font: var(--f-rotunjit); --w-big: 300; }
+html[data-font="clasic"] { --font: var(--f-clasic); --w-title: 400; --w-big: 400; }
+html[data-font="mono"] { --font: var(--f-mono); --w-title: 400; --w-big: 400; }
+html[data-text="mic"] { --ts: .9; }
+html[data-text="mare"] { --ts: 1.15; }
+html[data-text="foarte-mare"] { --ts: 1.3; }
+html[data-dens="compact"] { --pad: 6px; --lbl-x: 6px; --lbl-b: 4px; --lh: 1.15; }
+html[data-dens="aerisit"] { --pad: 14px; --lbl-x: 11px; --lbl-b: 9px; --lh: 1.38; }
+html[data-titluri="normale"] { --title-case: none; }
+html[data-anim="oprite"] { --mk: 0; --stagger: 0ms; --pivot-lag: 0ms; }
+html[data-anim="reduse"] { --stagger: 15ms; }
+
+/* fontul ales ajunge peste tot (și peste Fluent, dacă e ales explicit) */
+html[data-font] body, html[data-font] button, html[data-font] input, html[data-font] textarea, html[data-font] select { font-family: var(--font); }
+/* terminal și cod: mereu mono */
+.xterm, .xterm *, .editor.code, code, pre, kbd, samp, .mono { font-family: var(--f-mono) !important; }
+
+/* mărimea textului: aplicațiile și straturile cresc proporțional (terminalul are mărimea lui) */
+html:not([data-text="normal"]) #apps > .app:not(:has(.xterm)), html:not([data-text="normal"]) .layer, html:not([data-text="normal"]) .dialog .box { zoom: var(--ts); }
+
+/* titluri Metro */
+.app-name, .app-title, .pv-heads button, .set-page h2, .list-head, .letter, .app-row { text-transform: var(--title-case); }
+.app-title { font-weight: var(--w-title); }
+
+/* ---------- Plăci: încadrare ---------- */
+html { hyphenate-character: "-"; }
+.tile { container-type: size; color: var(--tile-fg, #fff); }
+/* zona etichetei: rezervată; conținutul nu intră în ea */
+.tile { --lz: calc(var(--t-lbl) * 1.3 + var(--lbl-b) + 4px); }
+.tile.s, .tile.nolbl { --lz: 0px; }
+.tile .lbl { left: var(--lbl-x); right: var(--lbl-x); bottom: var(--lbl-b); font-size: var(--t-lbl); line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-transform: none; }
+.tile .badge { bottom: var(--lbl-b); }
+.tile .lbl { text-align: left; }
+/* insigna (număr) are și ea zona ei: pe plăcile mici, conținutul se oprește deasupra */
+.tile:has(> .badge:not(:empty)) { --lz: max(calc(var(--t-lbl) * 1.3 + var(--lbl-b) + 4px), calc(22px * 1.1 + var(--lbl-b))); }
+.tile .lbl:has(+ .badge:not(:empty)) { right: 44px; }
+.grid-dense #tiles .tile .roll, .grid-dense #tiles .tile .lbl, .grid-dense #tiles .tile .badge { zoom: var(--tz, 1); }
+html:not([data-text="normal"]) #tiles .tile .roll, html:not([data-text="normal"]) #tiles .tile .lbl, html:not([data-text="normal"]) #tiles .tile .badge { zoom: calc(var(--tz, 1) * var(--ts)); }
+.tile .face { padding: var(--pad) var(--pad) calc(var(--lz) + 2px); overflow: hidden; line-height: var(--lh); hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word; }
+.tile .face.back { padding: var(--pad) var(--pad) calc(var(--lz) + 2px); }
+.tile .face > * { max-width: 100%; min-width: 0; flex-shrink: 0; }
+.tile .face > svg.ic { flex-shrink: 1; }
+.tile .face :is(div, span, p, small, b, strong) { min-width: 0; }
+.tile .wg-box { padding: var(--pad) var(--pad) calc(var(--lz) + 2px); }
+.tile .wg-row { min-width: 0; max-width: 100%; }
+.tile .wg-row > * { min-width: 0; }
+/* textele: rânduri limitate după înălțimea plăcii, cu „…” */
+.tile :is(.mid, .small, .wg-t, .wg-k, .clip, .t-txt) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--cl, 2); overflow: hidden; text-overflow: ellipsis; }
+.tile :is(.mid, .small, .wg-t, .wg-k, .clip, .t-txt) { flex-shrink: 0; }
+/* line-clamp + padding jos lasă să se vadă bucăți din rândul următor: spațiul de jos devine margine */
+.tile :is(.mid, .small, .wg-t, .wg-k, .clip, .t-txt) { padding-bottom: 0 !important; }
+/* textele limitate la N rânduri au un rând destul de înalt pentru glifele fontului (diacriticele nu se taie) */
+.tile :is(.mid, .small, .wg-t, .wg-k, .clip, .t-txt) { line-height: max(var(--lh), var(--lh-min)) !important; }
+:root { --lh-min: 1.22; }
+html[data-font="clasic"] { --lh-min: 1.4; } html[data-font="mono"] { --lh-min: 1.38; } html[data-font="rotunjit"] { --lh-min: 1.38; }
+.tile .small, .tile .wg-k { --cl: 1; font-size: var(--t-small); }
+.tile .mid { font-size: var(--t-mid); }
+@container (min-height: 170px) { .tile .small, .tile .wg-k { --cl: 2; } .tile .mid, .tile .wg-t, .tile .clip { --cl: 3; } }
+@container (max-height: 120px) { .tile :is(.mid, .small, .wg-t, .wg-k, .clip, .t-txt) { --cl: 1; } }
+@container (min-height: 340px) { .tile .clip, .tile .mid { --cl: 4; } }
+/* numerele mari: pe un rând, se micșorează singure (MZFit), nu sub --t-min; fontul subțire Metro */
+.tile .mz-word { white-space: nowrap; display: block !important; overflow-x: clip; text-overflow: ellipsis; }
+.tile :is(.big, .wg-v) { white-space: nowrap; overflow-x: clip; overflow-y: visible; text-overflow: ellipsis; font-weight: var(--w-big); max-width: 100%; }
+.tile .big { font-size: var(--t-big); }
+/* fit-text a micșorat: ținem mărimea calculată */
+.tile [data-fit] { font-size: var(--fit) !important; }
+.tile [data-cl] { -webkit-line-clamp: var(--fcl) !important; }
+.tile .mz-gone { display: none !important; }
+.tile [data-mxh] { max-height: var(--mxh) !important; box-sizing: content-box; padding-bottom: 0 !important; align-self: auto; }
+.tile .face[data-lzx] { padding-bottom: calc(var(--lz) + 2px + var(--lzx)) !important; }
+.tile .face[data-fz] { width: calc(100% / var(--fz)); height: calc(100% / var(--fz)); padding-bottom: calc((var(--lz) + 2px) / var(--fz)); transform: scale(var(--fz)); transform-origin: 0 0; }
+.tile.f3d.mz-3d .face.back[data-fz] { transform: translateY(calc(100% * var(--fz))) rotateX(180deg) scale(var(--fz)); transform-origin: 0 0; }
+.tile [data-ell] { overflow: hidden !important; text-overflow: ellipsis !important; white-space: nowrap !important; }
+.tile [data-lzb] { bottom: var(--lzb) !important; }
+.tile [data-lzp] { padding-bottom: var(--lzp) !important; }
+
+/* ---------- Așezarea textului (Setări → aspect → așezare text) ---------- */
+/* fețele cu text (nu cele doar cu iconiță) */
+html[data-asezare="metro"] .tile .face.mz-txt { justify-content: flex-end; align-items: flex-start; text-align: left; }
+html[data-asezare="metro"] .tile .face.mz-txt .big { font-weight: 200; letter-spacing: -.02em; }
+html[data-asezare="metro"] .tile .face.mz-txt .mid { font-weight: 300; }
+html[data-asezare="centrat"] .tile .face.mz-txt { justify-content: center; align-items: center; text-align: center; }
+html[data-asezare="editorial"] .tile .face.mz-txt { justify-content: space-between; align-items: flex-start; text-align: left; }
+html[data-asezare="editorial"] .tile .face.mz-txt > :first-child { font-weight: 600; opacity: 1; }
+html[data-asezare="editorial"] .tile .face.mz-txt > :first-child:is(.small) { text-transform: uppercase; letter-spacing: .06em; font-size: calc(var(--t-small) * .85); }
+html[data-dens="compact"] .tile .face.mz-txt { gap: 0; }
+html[data-dens="aerisit"] .tile .face.mz-txt { gap: 3px; }
+
+/* ---------- Plăci cu imagine: scrim sub text (contrast AA) ---------- */
+.tile .face .photo::after, .tile.ph .tph::after { content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(to top, rgba(0,0,0,.72) 0%, rgba(0,0,0,.6) calc(var(--lz) + 40%), rgba(0,0,0,.18) 80%, rgba(0,0,0,.1) 100%); }
+html[data-asezare="editorial"] .tile .face .photo::after, html[data-asezare="editorial"] .tile.ph .tph::after { background: linear-gradient(to bottom, rgba(0,0,0,.62), rgba(0,0,0,.3) 45%, rgba(0,0,0,.66) 100%); }
+html[data-asezare="centrat"] .tile .face .photo::after, html[data-asezare="centrat"] .tile.ph .tph::after { background: rgba(0,0,0,.6); }
+.tile .face .photo { z-index: 0; }
+.tile .t-cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 28px var(--pad) calc(var(--lz) + 2px); z-index: 1; background: linear-gradient(transparent, rgba(0,0,0,.75) 45%); }
+
+/* ---------- Textul complet (apăsare lungă pe un text tăiat) ---------- */
+.mz-full { position: absolute; z-index: 75; left: 12px; right: 12px; max-height: 50%; overflow: auto; background: var(--panel); color: var(--fg); padding: 14px 16px 16px;
+  border-left: 3px solid var(--accent); box-shadow: 0 12px 40px rgba(0,0,0,.55); font-size: 16px; line-height: 1.45; user-select: text; -webkit-user-select: text;
+  animation: mzFullIn var(--d-m) var(--e-out) both; hyphens: auto; }
+.mz-full .k { font-size: 12px; color: var(--sub); margin-bottom: 4px; text-transform: var(--title-case); }
+.mz-full p { margin: 0 0 6px; }
+@keyframes mzFullIn { from { opacity: 0; transform: translateY(12px); } }
+
+/* ---------- Skeleton cu strălucire (în loc de „pregătesc…”) ---------- */
+.sk { display: block; position: relative; overflow: hidden; background: rgba(255,255,255,.16); border-radius: 2px; height: .8em; margin: .25em 0; }
+.sk.l { width: 90%; } .sk.m { width: 62%; } .sk.s { width: 38%; } .sk.big { height: 1.9em; width: 48%; }
+#device:not(.tile) .app .sk, .light .sk { background: color-mix(in srgb, var(--fg) 10%, transparent); }
+.sk::after { content: ''; position: absolute; inset: 0; transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.28), transparent); animation: skGlow 1.3s var(--e-std) infinite; }
+@keyframes skGlow { to { transform: translateX(100%); } }
+html[data-anim="oprite"] .sk::after { animation: none; opacity: 0; }
+/* textele „se încarcă…” devin bare cu strălucire (lib/miscare.js) */
+.mz-skh { color: transparent !important; text-shadow: none !important; position: relative; overflow: hidden; min-height: 1em; -webkit-text-fill-color: transparent; }
+.mz-skh::before, .mz-skh::after { content: ''; position: absolute; left: 0; top: 50%; height: .72em; width: min(100%, 14em); margin-top: -.36em; border-radius: 3px; pointer-events: none; }
+.mz-skh::before { background: color-mix(in srgb, currentColor 0%, rgba(127,127,127,.3)); }
+.mz-skh::after { background: linear-gradient(90deg, transparent, rgba(255,255,255,.35), transparent); transform: translateX(-100%); animation: skGlow 1.3s var(--e-std) infinite; }
+html[data-anim="oprite"] .mz-skh::after { animation: none; opacity: 0; }
+
+/* ---------- Animații de bază (doar transform și opacity) ---------- */
+/* intrare în cascadă */
+.tile.in { animation: mzTileIn var(--d-l) var(--e-out) backwards !important; }
+@keyframes mzTileIn { from { opacity: 0; transform: translateY(28px); } }
+html[data-anim="reduse"] .tile.in { animation-name: mzFade !important; }
+@keyframes mzFade { from { opacity: 0; } }
+html[data-anim="oprite"] .tile.in, html[data-anim="oprite"] .tile.out { animation: none !important; }
+
+/* flip pentru plăcile cu spate. În repaus fețele sunt 2D (opacitate): un strat 3D pe fiecare placă
+   costă mult sub sticla Mozaic 2.0. 3D-ul (.mz-3d) există doar cât se rotește placa (lib/miscare.js). */
+.tile.f3d .roll, .tile.f3d.flip .roll { transform: none; transition: none; }
+.tile.f3d .face.back { top: 0; opacity: 0; }
+.tile.f3d.flip .face.back { opacity: 1; }
+.tile.f3d.flip .face.front { opacity: 0; }
+.tile.f3d.mz-3d .roll { transform-style: preserve-3d; transform: perspective(700px) rotateX(0); transition: transform var(--d-xl) var(--e-std); }
+.tile.f3d.mz-3d.flip .roll { transform: perspective(700px) rotateX(-180deg); }
+.tile.f3d.mz-3d .face { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.tile.f3d.mz-3d .face.front, .tile.f3d.mz-3d .face.back { opacity: 1; }
+.tile.f3d.mz-3d .face.back:not([data-fz]) { transform: rotateX(180deg); }
+/* redus: fără rotație, doar estompare */
+html[data-anim="reduse"] .tile.f3d .face { transition: opacity var(--d-l) var(--e-std); }
+html[data-anim="oprite"] .tile .roll { transition: none !important; }
+
+/* înclinare la apăsare (max 8°) */
+.tile { transition: transform var(--d-s) var(--e-out); }
+.tile.mz-press { transition: transform var(--d-xs) linear; }
+
+/* respirație în repaus: scale 1 → 1.01, ciclu de 6 s, decalat */
+html.mz-idle[data-anim="complete"] #tiles .tile:not(.mz-static):not(.sel) { animation: mzBreathe 6s ease-in-out infinite; animation-delay: var(--bd, 0s); }
+@keyframes mzBreathe { 50% { transform: scale(1.01); } }
+
+/* micro-animații */
+.mz-wobble { animation: mzWobble .9s var(--e-std); transform-origin: 50% 8%; }
+@keyframes mzWobble { 15% { transform: rotate(14deg); } 30% { transform: rotate(-12deg); } 45% { transform: rotate(8deg); } 60% { transform: rotate(-5deg); } 75% { transform: rotate(2deg); } }
+.mz-pulse { animation: mzPulse 1.1s var(--e-std) 3; }
+@keyframes mzPulse { 40% { transform: scale(1.14); opacity: .85; } }
+.mz-quake { animation: mzQuake .6s linear 2; }
+@keyframes mzQuake { 10%, 50%, 90% { transform: translate(-2px, 1px) rotate(-2deg); } 30%, 70% { transform: translate(2px, -1px) rotate(2deg); } }
+html[data-anim="oprite"] :is(.mz-wobble, .mz-pulse, .mz-quake) { animation: none; }
+
+/* contor: cifrele se derulează pe verticală */
+.mz-odo { display: inline-flex; overflow: hidden; vertical-align: bottom; height: 1.15em; line-height: 1.15em; }
+.mz-odo > span { display: inline-block; }
+.mz-odo .col { display: flex; flex-direction: column; transition: transform var(--d-l) var(--e-out); }
+.mz-odo .col > i { font-style: normal; height: 1.15em; }
+
+/* pivot: titlurile alunecă, conținutul vine cu 50 ms după */
+.mz-pv-head { animation: mzPvHead var(--d-m) var(--e-out) both; }
+.mz-pv-body { animation: mzPvBody var(--d-m) var(--e-out) var(--pivot-lag) both; }
+.mz-pv-head.rev { animation-name: mzPvHeadR; } .mz-pv-body.rev { animation-name: mzPvBodyR; }
+@keyframes mzPvHead { from { transform: translateX(60px); opacity: .2; } }
+@keyframes mzPvHeadR { from { transform: translateX(-60px); opacity: .2; } }
+@keyframes mzPvBody { from { transform: translateX(90px); opacity: 0; } }
+@keyframes mzPvBodyR { from { transform: translateX(-90px); opacity: 0; } }
+html[data-anim="reduse"] :is(.mz-pv-head, .mz-pv-body) { animation-name: mzFade; }
+html[data-anim="oprite"] :is(.mz-pv-head, .mz-pv-body) { animation: none; }
+
+/* deschidere din placă (FLIP): aplicația crește din placă și se strânge înapoi */
+.app.mz-grow { transform-origin: 0 0; will-change: transform, opacity; }
+.fx-cont { display: none !important; }
+html[data-anim="oprite"] .app.in, html[data-anim="oprite"] .app.out, html[data-anim="oprite"] .layer.in, html[data-anim="oprite"] .layer.out { animation: none !important; }
+
+/* paralaxă pe fundal */
+.mz-px { will-change: transform; }
+
+/* ---------- Setări → aspect: previzualizare live ---------- */
+.mz-prev { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 6px 0 14px; max-width: 360px; pointer-events: none; }
+.mz-prev .tile { position: relative; aspect-ratio: 1; height: auto; }
+.mz-prev .tile.m { grid-column: span 2; grid-row: span 2; }
+.mz-prev .tile.w { grid-column: span 4; grid-row: span 2; aspect-ratio: 2 / 1; }
+.mz-prev .tile .face.front { position: absolute; inset: 0; height: auto; display: flex; flex-direction: column; }
+.mz-prev-t { font-size: 13px; color: var(--sub); margin: 2px 0 6px; line-height: 1.4; }
+.mz-seg { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 12px; }
+.mz-seg button { min-height: 40px; padding: 0 12px; border: 2px solid var(--line); font-size: 15px; }
+.mz-seg button.on { border-color: var(--accent); background: var(--accent); color: #fff; }
+.mz-seg button[data-f] { font-family: var(--ff); }
+
+/* ---------- plăci vii (lib/vii.js) ---------- */
+.tile .mz-vii { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.tile[data-build="1"] .bar i { position: relative; overflow: hidden; }
+.tile[data-build="1"] .bar i::after { content: ''; position: absolute; top: 0; bottom: 0; left: -100%; width: 200%;
+  background: linear-gradient(90deg, transparent 0 15%, rgba(255,255,255,.6) 30%, transparent 45%, transparent 65%, rgba(255,255,255,.6) 80%, transparent 95%); animation: mzFlow 1.8s linear infinite; }
+@keyframes mzFlow { to { transform: translateX(50%); } }
+/* nimic nu se mișcă pe start când nu se vede (aplicație deschisă, ecran ascuns) */
+html.mz-away #tiles .tile, html.mz-away #tiles .tile * { animation-play-state: paused !important; }
+html[data-anim="oprite"] #tiles .tile, html[data-anim="oprite"] #tiles .tile *, #tiles .tile.mz-static, #tiles .tile.mz-static * { animation: none !important; }
+#tiles .tile.mz-static .mz-vii { display: none; }
+
+/* ---------- fluiditate întâi (Setări → aspect → fluiditate; implicit pornit) ----------
+   blur-ul pe fundal se recalculează la fiecare cadru: îl înlocuim cu fundal aproape opac; fundalul animat stă pe loc */
+html[data-perf] *, html[data-perf] *::before, html[data-perf] *::after { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+html[data-perf] #nav, html[data-perf] .appbar, html[data-perf] .sheet, html[data-perf] .dialog .box, html[data-perf] .toast, html[data-perf] #v3isl { background-color: rgba(18,18,26,.94); }
+html[data-perf] #wall2, html[data-perf] #wall2 i { animation: none !important; will-change: auto !important; }
+html[data-perf] #tiles svg, html[data-perf] #tiles img { filter: none !important; }
+html[data-perf] #wall2 { mix-blend-mode: normal !important; }
+html[data-perf] .v3 .app { will-change: auto; }
+html[data-perf] .v3 #device.v3-orb #home { filter: none; }
+
+/* fluiditate întâi: plăcile nu mai sunt straturi permanente (64 de straturi ≈ 19× ecranul în memoria video,
+   plus cost la fiecare cadru); browserul le promovează singur cât timp se apleacă sau se rotesc */
+html[data-perf] .tile { will-change: auto; }
+/* tema deschisă: fundalul opac din „fluiditate întâi” trebuie să fie deschis (altfel text negru pe fundal închis) */
+html[data-perf] #device.light #nav, html[data-perf] #device.light .appbar, html[data-perf] #device.light .sheet,
+html[data-perf] #device.light .dialog .box, html[data-perf] #device.light #v3isl { background-color: rgba(246,246,248,.97); }

@@ -1,0 +1,260 @@
+/* =====================================================================
+   Mozaic 2.0 — „ce ar fi vrut Metro să devină”
+   Aceleași principii (tipografie, conținut înaintea decorului, plăci vii, mișcare), dar cu:
+   lumină (reveal) care urmează degetul, sticlă (acrilic) peste un fundal viu care urmează soarele,
+   colțuri moi, mișcare cu arc fizic, titluri care se strâng la derulare, bară de navigare plutitoare.
+   Totul e sub clasa .v2 pe <html> — fără ea, interfața rămâne exact cum era.
+   ===================================================================== */
+@property --w1 { syntax: '<color>'; inherits: true; initial-value: #0b1026; }
+@property --w2 { syntax: '<color>'; inherits: true; initial-value: #1b1450; }
+@property --w3 { syntax: '<color>'; inherits: true; initial-value: #3a1c71; }
+@property --w4 { syntax: '<color>'; inherits: true; initial-value: #0f3057; }
+
+.v2 {
+  --r: 12px; --r2: 18px;
+  --tint: 58%;
+  --glass: rgba(18, 18, 28, .48);
+  --glass-hi: rgba(255, 255, 255, .09);
+  --glass-line: rgba(255, 255, 255, .11);
+  --blur: 22px;
+  --spring: linear(0, .009, .035 2.1%, .141 4.4%, .723 12.9%, .938, 1.077 20.4%, 1.121, 1.149 24.3%, 1.159, 1.163 27%, 1.154, 1.129 32.8%, 1.051 39.6%, 1.017 43.1%, .991, .977 51%, .975 57.1%, .997 69.8%, 1.003 76.9%, 1);
+  --spring-soft: linear(0, .012, .047, .102 6.6%, .4 15.4%, .642 23.6%, .79 30.8%, .884 38.2%, .943 46.4%, .977 55.6%, .995 67%, 1);
+  --panel: rgba(255, 255, 255, .065);
+  --line: rgba(255, 255, 255, .1);
+}
+.v2 #device.light { --glass: rgba(255, 255, 255, .55); --glass-hi: rgba(255, 255, 255, .5); --glass-line: rgba(0, 0, 0, .08); --panel: rgba(255, 255, 255, .55); --line: rgba(0, 0, 0, .08); }
+
+/* ---------- fundalul viu ---------- */
+.v2 #device { background: #05060a; }
+#wall2 { display: none; }
+.v2 #wall2 { display: block; position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+  background: linear-gradient(165deg, var(--w1), var(--w4));
+  transition: --w1 4s, --w2 4s, --w3 4s, --w4 4s, opacity .6s; }
+.v2 #wall2 i { position: absolute; border-radius: 50%; opacity: .85; will-change: transform; }
+#wall2 .art { display: none; }
+.v2 #wall2.art-on .art { display: block; position: absolute; inset: 0; background: var(--art) center / cover no-repeat; }
+.v2 #wall2.art-on i { display: none; }
+.v2 #wall2 i:nth-child(1) { width: 85%; height: 60%; left: -20%; top: -10%; background: radial-gradient(circle, var(--w2), transparent 68%); animation: wDrift1 38s ease-in-out infinite alternate; }
+.v2 #wall2 i:nth-child(2) { width: 90%; height: 65%; right: -30%; top: 25%; background: radial-gradient(circle, var(--w3), transparent 66%); animation: wDrift2 46s ease-in-out infinite alternate; }
+.v2 #wall2 i:nth-child(3) { width: 80%; height: 55%; left: -10%; bottom: -15%; background: radial-gradient(circle, var(--w4), transparent 70%); animation: wDrift3 52s ease-in-out infinite alternate; }
+.v2 #wall2 i:nth-child(4) { width: 50%; height: 35%; left: 35%; top: 5%; background: radial-gradient(circle, color-mix(in srgb, var(--w2) 60%, #fff), transparent 70%); opacity: .35; animation: wDrift2 30s ease-in-out infinite alternate-reverse; }
+@keyframes wDrift1 { to { transform: translate(18%, 14%) scale(1.15); } }
+@keyframes wDrift2 { to { transform: translate(-16%, -10%) scale(1.2); } }
+@keyframes wDrift3 { to { transform: translate(12%, -16%) scale(.9); } }
+.v2 #wall2 .photo { position: absolute; inset: 0; background-size: cover; background-position: center; filter: saturate(1.1); }
+.v2 #wall2 .photo ~ i { opacity: .25; }
+.v2 #wall2::after { content: ''; position: absolute; inset: 0; opacity: .09; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.v2 #wall2::before { content: ''; position: absolute; inset: 0; z-index: 1; background: radial-gradient(ellipse at 50% 120%, rgba(0,0,0,.55), transparent 60%), linear-gradient(rgba(0,0,0,.12), rgba(0,0,0,.25)); }
+.v2 #device.light #wall2::before { background: linear-gradient(rgba(255,255,255,.35), rgba(255,255,255,.55)); }
+.v2 #home, .v2 #lock, .v2 #start, .v2 #list { background: transparent; }
+.v2 #home { z-index: 1; }
+.v2 #aurora, .v2 .lock-bg { display: none; }
+
+/* ---------- plăcile: sticlă colorată, lumină, adâncime ---------- */
+.v2 { --gap: 10px; }
+.v2 #start { padding-left: 14px; padding-right: 14px; }
+.v2 .tile { border-radius: var(--r);
+  background: color-mix(in srgb, var(--tc, var(--accent)) var(--tint), transparent);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.22), inset 0 0 0 1px rgba(255,255,255,.07), 0 10px 30px -12px rgba(0,0,0,.55);
+  transition: transform .5s var(--spring), box-shadow .3s; }
+.v2 .tile::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 1;
+  background: linear-gradient(150deg, rgba(255,255,255,.2), rgba(255,255,255,0) 38%, rgba(0,0,0,0) 70%, rgba(0,0,0,.12)); }
+.v2 .tile::before { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 4;
+  opacity: var(--rv, 0); transition: opacity .45s;
+  background: radial-gradient(circle 110px at var(--mx, -999px) var(--my, -999px), rgba(255,255,255,.32), rgba(255,255,255,.08) 45%, transparent 70%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; padding: 1.5px; }
+.v2 .tile.lit::before { -webkit-mask: none; mask: none; padding: 0; background: radial-gradient(circle 140px at var(--mx) var(--my), rgba(255,255,255,.22), transparent 70%); }
+.v2 .tile .face svg.ic { filter: drop-shadow(0 4px 10px rgba(0,0,0,.25)); }
+.v2 .tile .lbl { left: 10px; bottom: 8px; font-size: 12.5px; font-weight: 500; letter-spacing: .1px; }
+.v2 .tile .big { font-weight: 200; letter-spacing: -1px; }
+.v2 .tile .photo { border-radius: inherit; }
+.v2 .tile .roll { transition: transform .9s var(--spring); }
+.v2 .tile.in { animation: v2TileIn .7s var(--spring) backwards; }
+.v2 .tile.out { animation: v2TileOut .3s cubic-bezier(.4,0,1,1) forwards; }
+@keyframes v2TileIn { from { transform: translateY(40px) scale(.86); opacity: 0; } }
+@keyframes v2TileOut { to { transform: translateY(-24px) scale(.9); opacity: 0; } }
+.v2 .tile:active { box-shadow: inset 0 1px 0 rgba(255,255,255,.3), inset 0 0 0 1px rgba(255,255,255,.15), 0 4px 14px -6px rgba(0,0,0,.6); }
+.v2 .tile.ed-sel, .v2 .tile.sel { outline: 2px solid #fff; outline-offset: 2px; }
+.v2-lite .tile, .v2-lite .app, .v2-lite .layer, .v2-lite #nav, .v2-lite .appbar, .v2-lite .dialog .box, .v2-lite .toast { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+.v2-glass:not(.v2-lite) .tile { -webkit-backdrop-filter: blur(var(--blur)) saturate(170%); backdrop-filter: blur(var(--blur)) saturate(170%); }
+.v2-lite .tile { background: color-mix(in srgb, var(--tc, var(--accent)) 88%, #000); }
+
+/* vedere de ansamblu (ciupești ecranul de start) */
+.v2 #tiles { transition: transform .7s var(--spring); transform-origin: 50% 0; }
+.v2 #tiles.over { transform: scale(.52); }
+.v2 #tiles.over .tile .face, .v2 #tiles.over .tile .badge { opacity: .9; }
+.v2 #tiles.over .tile .lbl { display: block !important; font-size: 20px; }
+.v2 #start.over-mode #hello { opacity: 0 !important; }
+
+/* salutul de pe start */
+.v2 #hello { padding-top: 46px; }
+.v2 #hello .hi { font-size: 40px; font-weight: 200; letter-spacing: -1.2px; text-shadow: 0 2px 30px rgba(0,0,0,.25); }
+.v2 #hello .hi b { font-weight: 400; color: #fff; }
+.v2 #hello .tick { font-size: 14px; opacity: .92; }
+.v2 #hello .phase { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; text-transform: lowercase; letter-spacing: .3px; padding: 4px 10px; border-radius: 99px; background: var(--glass); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); border: 1px solid var(--glass-line); margin-bottom: 10px; }
+.v2 #hello .phase i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+.v2 #to-list { background: var(--glass); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); border-color: var(--glass-line); }
+
+/* lista de aplicații */
+.v2 .letter { border-radius: 10px; border: 0; background: color-mix(in srgb, var(--glass) 70%, rgba(30,30,40,.5)); color: #fff; box-shadow: inset 0 0 0 1px var(--glass-line); }
+.v2 .app-row .sq { border-radius: 12px; background: var(--tc, var(--accent)); box-shadow: inset 0 1px 0 rgba(255,255,255,.25); }
+
+/* ---------- bara de navigare plutitoare ---------- */
+.v2 #nav { left: 50%; right: auto; transform: translateX(-50%); width: min(320px, 78%); bottom: calc(10px + var(--safe-b)); height: 54px; padding: 0 8px;
+  border-radius: 27px; background: var(--glass); -webkit-backdrop-filter: blur(28px) saturate(180%); backdrop-filter: blur(28px) saturate(180%);
+  border: 1px solid var(--glass-line); box-shadow: 0 12px 40px -10px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.12); transition: transform .5s var(--spring), opacity .3s; }
+.v2 #nav button { border-radius: 22px; width: 64px; transition: background .2s, transform .4s var(--spring); }
+.v2 #nav button:active { opacity: 1; background: rgba(255,255,255,.14); transform: scale(.9); }
+.v2 #apps, .v2 #layers { inset: 0; }
+.v2 .app, .v2 .layer { padding-bottom: calc(74px + var(--safe-b)); }
+
+/* ---------- aplicațiile: material „mica” peste fundal ---------- */
+.v2 .app, .v2 .layer { background: color-mix(in srgb, var(--bg) 86%, transparent);
+  -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px); transform-origin: 50% 60%; }
+.v2 #device.light .app, .v2 #device.light .layer { background: color-mix(in srgb, #fff 72%, transparent); }
+.v2 .viewer { background: #000 !important; }
+.v2 .app.in, .v2 .layer.in { animation: v2AppIn .62s var(--spring); }
+.v2 .app.out, .v2 .layer.out { animation: v2AppOut .26s cubic-bezier(.4,0,1,1) forwards; }
+@keyframes v2AppIn { from { transform: translateY(5%) scale(.9); opacity: 0; } 40% { opacity: 1; } }
+@keyframes v2AppOut { to { transform: scale(.94); opacity: 0; } }
+
+/* titluri mari care se strâng la derulare */
+.v2 .app-name { font-size: 12px; letter-spacing: 1.6px; opacity: .75; font-weight: 600; }
+.v2 .app-title, .v2 .pv-heads button { font-weight: 200; letter-spacing: -1.4px; transition: font-size .45s var(--spring-soft), opacity .3s, color .3s, text-shadow .3s; }
+.v2 .pv-heads button { color: var(--fg); opacity: .32; }
+.v2 .pv-heads button.on { opacity: 1; text-shadow: 0 0 28px color-mix(in srgb, var(--accent) 60%, transparent); }
+.v2 .app.scrolled .app-title { font-size: 30px; }
+.v2 .app.scrolled .pv-heads button { font-size: 30px; }
+.v2 .app-head { transition: padding .45s var(--spring-soft); }
+.v2 .app.scrolled .app-head { padding-top: 28px; }
+
+/* liste și elemente */
+.v2 .item { border-radius: 14px; padding-left: 8px; padding-right: 8px; position: relative; transition: background .25s, transform .4s var(--spring); }
+.v2 .item:active { opacity: 1; background: rgba(255,255,255,.08); transform: scale(.985); }
+.v2 .item .sq { border-radius: 12px; box-shadow: inset 0 1px 0 rgba(255,255,255,.2); }
+.v2 .item::before, .v2 .app-row::before, .v2 .sheet-it::before { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: var(--rv, 0); transition: opacity .4s;
+  background: radial-gradient(circle 160px at var(--mx, -999px) var(--my, -999px), rgba(255,255,255,.1), transparent 70%); }
+.v2 .app-row { position: relative; border-radius: 14px; }
+.v2 .round { border-width: 1.5px; background: rgba(255,255,255,.04); transition: transform .4s var(--spring), background .2s; }
+.v2 .round:active { transform: scale(.88); }
+.v2 .btn { border-radius: 12px; border-width: 1.5px; transition: transform .4s var(--spring), background .2s, box-shadow .3s; }
+.v2 .btn.acc { box-shadow: 0 8px 24px -10px var(--accent), inset 0 1px 0 rgba(255,255,255,.25); }
+.v2 .btn:active { transform: scale(.95); }
+.v2 .field, .v2 #login input { border-radius: 12px; border: 1px solid var(--glass-line); background: rgba(255,255,255,.08); color: var(--fg); transition: border-color .2s, box-shadow .3s; }
+.v2 #device.light .field { background: rgba(255,255,255,.75); }
+.v2 .field:focus, .v2 #login input:focus { border-color: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 25%, transparent); }
+.v2 .field::placeholder { color: var(--sub); }
+.v2 #login input { color: #fff; }
+
+/* bara de jos a aplicațiilor */
+.v2 .appbar { background: transparent; margin: 0 12px 6px; border-radius: 22px; background: var(--glass); -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px); border: 1px solid var(--glass-line); }
+
+/* dialoguri, meniuri, notificări */
+.v2 .dialog { background: rgba(0,0,0,.35); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); animation: v2Fade .25s; display: flex; align-items: flex-end; padding: 0 10px calc(80px + var(--safe-b)); }
+.v2 .dialog .box { width: 100%; border-radius: 24px; background: color-mix(in srgb, var(--bg) 70%, transparent); -webkit-backdrop-filter: blur(40px) saturate(160%); backdrop-filter: blur(40px) saturate(160%);
+  border: 1px solid var(--glass-line); box-shadow: 0 30px 80px -20px rgba(0,0,0,.7); padding: 26px 20px 20px; animation: v2Sheet .55s var(--spring); max-height: 78vh; overflow: auto; }
+@keyframes v2Sheet { from { transform: translateY(60px) scale(.96); opacity: 0; } }
+@keyframes v2Fade { from { opacity: 0; } }
+.v2 .sheet-it { position: relative; border-radius: 12px; padding: 12px 12px; margin: 0 -12px; width: calc(100% + 24px); font-weight: 300; }
+.v2 .sheet-it:active { background: rgba(255,255,255,.08); }
+.v2 .toast { left: 12px; right: 12px; top: 34px; border-radius: 16px; background: var(--glass); -webkit-backdrop-filter: blur(24px) saturate(160%); backdrop-filter: blur(24px) saturate(160%); border: 1px solid var(--glass-line); color: var(--fg); box-shadow: 0 16px 40px -12px rgba(0,0,0,.6); animation: v2Toast .55s var(--spring); }
+@keyframes v2Toast { from { transform: translateY(-30px) scale(.9); opacity: 0; } }
+.v2 .banner { left: 10px !important; right: 10px !important; top: 32px !important; border-radius: 18px !important; background: var(--glass) !important; -webkit-backdrop-filter: blur(28px) saturate(170%); backdrop-filter: blur(28px) saturate(170%); border: 1px solid var(--glass-line); box-shadow: 0 16px 40px -12px rgba(0,0,0,.6); }
+.v2 #center .cn-panel { border-radius: 0 0 26px 26px; background: color-mix(in srgb, var(--bg) 62%, transparent) !important; -webkit-backdrop-filter: blur(40px) saturate(170%); backdrop-filter: blur(40px) saturate(170%); border-bottom: 1px solid var(--glass-line); }
+.v2 .cn-q { border-radius: 16px !important; }
+.v2 .cn-note { border-radius: 14px !important; }
+
+/* ---------- ecranul de blocare ---------- */
+.v2 #lk-time { font-size: 132px; font-weight: 200; letter-spacing: -5px; color: #fff; text-shadow: 0 4px 40px rgba(0,0,0,.3); }
+.v2 #lk-day, .v2 #lk-date { font-weight: 300; }
+.v2 #lk-extra div { background: var(--glass); -webkit-backdrop-filter: blur(20px) saturate(160%); backdrop-filter: blur(20px) saturate(160%); border: 1px solid var(--glass-line); border-radius: 14px; padding: 9px 12px; width: fit-content; max-width: 100%; }
+.v2 #lk-hint { font-size: 13px; letter-spacing: .4px; }
+.v2 #lk-hint::before { content: ''; display: block; width: 120px; height: 5px; border-radius: 3px; background: rgba(255,255,255,.75); margin: 0 auto 10px; }
+.v2 #login { border-radius: 26px 26px 0 0; background: color-mix(in srgb, #000 55%, transparent); -webkit-backdrop-filter: blur(40px) saturate(160%); backdrop-filter: blur(40px) saturate(160%); border-top: 1px solid var(--glass-line); }
+.v2 #lock { transition: transform .7s var(--spring), opacity .4s, filter .4s; }
+
+/* comutatoare și setări */
+.v2 .set-row { border-radius: 14px; }
+.v2 .toggle { border-radius: 99px !important; }
+
+/* ---------- aplicația Aspect ---------- */
+.as-sw { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.as-sw button { aspect-ratio: .62; border-radius: 16px; position: relative; overflow: hidden; display: flex; align-items: flex-end; padding: 10px; color: #fff; font-size: 13px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); transition: transform .45s var(--spring); }
+.as-sw button.on { box-shadow: inset 0 0 0 2px #fff, 0 0 0 3px var(--accent); transform: scale(1.03); }
+.as-sw button:active { transform: scale(.95); }
+.as-sw button span { position: relative; z-index: 1; text-shadow: 0 1px 6px rgba(0,0,0,.5); }
+.as-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.as-row .k { font-size: 17px; } .as-row .d { font-size: 12px; color: var(--sub); margin-top: 2px; }
+.as-row input[type=range] { width: 46%; accent-color: var(--accent); }
+.as-sw2 { width: 52px; height: 30px; border-radius: 99px; background: rgba(128,128,128,.35); position: relative; flex: none; transition: background .3s; }
+.as-sw2::after { content: ''; position: absolute; left: 3px; top: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; transition: transform .5s var(--spring); box-shadow: 0 2px 6px rgba(0,0,0,.3); }
+.as-sw2.on { background: var(--accent); } .as-sw2.on::after { transform: translateX(22px); }
+.as-acc { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0; }
+.as-acc button { width: 44px; height: 44px; border-radius: 50%; box-shadow: inset 0 0 0 2px rgba(255,255,255,.2); transition: transform .45s var(--spring); }
+.as-acc button.on { box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px #fff; transform: scale(1.08); }
+.as-acc button.auto { background: conic-gradient(#ff7a59, #ff9f1c, #2d8cff, #8b7bff, #ff7a59); }
+.as-prev { height: 190px; border-radius: 22px; position: relative; overflow: hidden; margin: 6px 0 14px; box-shadow: inset 0 0 0 1px var(--glass-line); }
+.as-prev .t { position: absolute; border-radius: 10px; background: color-mix(in srgb, var(--accent) var(--tint), transparent); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: inset 0 1px 0 rgba(255,255,255,.25); transition: border-radius .4s, background .4s; }
+.as-prev .cap { position: absolute; left: 14px; top: 12px; font-size: 22px; font-weight: 200; color: #fff; }
+.as-sun { font-size: 13px; color: var(--sub); margin: 6px 0; }
+
+/* tema deschisă: textul urmează --fg al dispozitivului, nu pe cel moștenit din body */
+.v2 #device { color: var(--fg); }
+.v2 #device.light .app-title, .v2 #device.light .pv-heads button { text-shadow: none; }
+.v2 #device.light .item:active, .v2 #device.light .sheet-it:active { background: rgba(0,0,0,.06); }
+.v2 #device.light .round { border-color: var(--fg); }
+.v2 #device.light #nav button svg { color: #000; }
+
+/* când e deschisă o aplicație, fundalul nu se mai animă (economie de baterie și fluiditate) */
+.v2 #device:has(.app:not(.hidden-app)) #wall2 i { animation-play-state: paused; }
+
+/* ---------- Scena: cerul adevărat ---------- */
+#scene2 { display: none; }
+.v2 #wall2.scene-on { background: #050814; }
+.v2 #wall2.scene-on #scene2 { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
+.v2 #wall2.scene-on i, .v2 #wall2.scene-on .photo { display: none; }
+.v2 #wall2.scene-on::before { background: linear-gradient(rgba(0,0,0,.18), rgba(0,0,0,0) 22%, rgba(0,0,0,0) 70%, rgba(0,0,0,.35)); }
+.v2 #wall2.scene-on::after { opacity: .05; }
+#hero2 { display: none; }
+.sky #hero2 { display: flex; flex-direction: column; justify-content: flex-end; height: calc(44vh - 40px); min-height: 230px; padding: 0 6px 18px; color: #fff; cursor: pointer; will-change: transform, opacity; text-shadow: 0 2px 24px rgba(0,0,0,.35); }
+.sky #hero2 .h-time { font-size: clamp(84px, 27vw, 120px); font-weight: 200; letter-spacing: -5px; line-height: .9; }
+.sky #hero2 .h-day { font-size: 22px; font-weight: 300; margin-top: 8px; }
+.sky #hero2 .h-wx { font-size: 14px; opacity: .88; margin-top: 6px; display: inline-flex; width: fit-content; padding: 5px 12px; border-radius: 99px; background: rgba(0,0,0,.22); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,.14); }
+.v2 #hello { padding-top: 14px; }
+.v2 #hello .phase { display: none; }
+/* plăcile pe „scenă”: un strat de sticlă întunecată în spatele grilei, ca un panou care urcă peste cer */
+.v2-scene #tiles { position: relative; }
+.v2-scene #tiles::before { content: ''; position: absolute; inset: -14px -14px -400px; border-radius: 30px 30px 0 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(rgba(8,10,20,.0), rgba(8,10,20,.45) 120px, rgba(8,10,20,.7) 400px); }
+.v2-scene #device.light #tiles::before, .v2-scene #tiles:is(.light *)::before { background: linear-gradient(rgba(255,255,255,0), rgba(255,255,255,.4) 160px); }
+/* ecranul de blocare: doar cerul, ceasul plutește deasupra munților */
+.v2-scene #lock .lock-clock { bottom: auto; top: 13vh; left: 0; right: 0; text-align: center; }
+.v2-scene #lk-time { font-size: clamp(96px, 30vw, 150px); }
+.v2-scene #lk-extra { justify-items: center; }
+.sky #tiles .tile[data-id="ceas"] { display: none; }
+
+/* ---------- Mozaic clasic + cerul viu ---------- */
+.sky #wall2 { display: block; position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; background: #050814; }
+.sky #wall2 #scene2 { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
+.sky #wall2 i, .sky #wall2 .photo { display: none; }
+.sky #home, .sky #start, .sky #lock { background: transparent; }
+.sky #home { z-index: 1; }
+.sky .lock-bg, .sky #aurora { display: none; }
+.sky:not(.v2) #list { background: linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,.75)); }
+.sky:not(.v2) #hero2 { height: calc(34vh - 40px); min-height: 190px; padding: 0 2px 14px; }
+.sky:not(.v2) #hero2 .h-time { font-size: clamp(72px, 22vw, 100px); font-weight: 200; letter-spacing: -3px; }
+.sky #hero2 .dg { display: inline-block; }
+.sky:not(.v2) #lk-time, .sky:not(.v2) #lk-day, .sky:not(.v2) #lk-date { text-shadow: 0 2px 24px rgba(0,0,0,.35); }
+.sky:not(.v2) .tile { box-shadow: 0 6px 18px -8px rgba(0,0,0,.6); }
+#top-apps { position: absolute; top: 34px; right: 14px; z-index: 5; display: flex; align-items: center; gap: 6px; padding: 7px 8px 7px 14px; border-radius: 20px;
+  background: rgba(0,0,0,.35); color: #fff; font-size: 14px; border: 1px solid rgba(255,255,255,.25); animation: topIn .7s cubic-bezier(.2,1.3,.3,1) .4s backwards; }
+#top-apps i { width: 22px; height: 22px; border-radius: 50%; background: var(--accent); display: grid; place-items: center; }
+#top-apps i svg { width: 14px; height: 14px; }
+#top-apps:active { transform: scale(.93); }
+#start { position: relative; }
+@keyframes topIn { from { transform: translateY(-20px); opacity: 0; } }
+.tile .shine { position: absolute; inset: 0; z-index: 3; pointer-events: none; overflow: hidden; }
+.tile .shine::before { content: ''; position: absolute; top: -50%; bottom: -50%; width: 45%; left: -60%; transform: rotate(20deg);
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.28), transparent); animation: shine 1.2s ease-in-out forwards; }
+@keyframes shine { to { left: 130%; } }

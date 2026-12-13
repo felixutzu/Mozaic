@@ -1,0 +1,118 @@
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--acc:#6a00ff;--u:1;--cw:calc(min(45vw, 27vh, 230px) * var(--u))}
+body.t-noapte{--fond:#000;--deck:#121218;--bt:#22222b;--bt2:#30303b;--txt:#e8e8ee;--sub2:#8a8a98;--ab:#2c2c36;--ab2:#41414e;--abt:#fff;--ap:var(--acc)}
+body.t-violet{--fond:#0e0a22;--deck:#3a2c86;--bt:#251b5c;--bt2:#33287a;--txt:#e6e0ff;--sub2:#a79fd6;--ab:#b3abe0;--ab2:#e6e2fb;--abt:#2a1f62;--ap:#ff5fa2}
+body.t-accent{--fond:#000;--deck:color-mix(in srgb,var(--acc) 20%,#0c0c11);--bt:color-mix(in srgb,var(--acc) 28%,#15151b);--bt2:color-mix(in srgb,var(--acc) 42%,#1d1d25);--txt:#fff;--sub2:#a0a0b0;--ab:var(--acc);--ab2:color-mix(in srgb,var(--acc) 62%,#fff);--abt:#fff;--ap:color-mix(in srgb,var(--acc) 35%,#fff)}
+body.t-alb{--fond:#dcdce3;--deck:#f2f2f6;--bt:#2a2a33;--bt2:#454552;--txt:#fff;--sub2:#55556a;--ab:#2a2a33;--ab2:#4d4d5b;--abt:#fff;--ap:var(--acc)}
+html,body{margin:0;height:100%;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:none;overscroll-behavior:none}
+body{background:var(--fond);color:#f2f2f5;font-family:'Segoe UI',system-ui,sans-serif;display:flex;flex-direction:column;padding-top:calc(env(safe-area-inset-top) + 26px)}
+
+/* ---------- ecranul ---------- */
+#ecran{flex:none;padding:0 8px}
+.rama{width:min(100%, 46vh * 1.5);margin:0 auto;aspect-ratio:3/2;background:#000;border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.06)}
+#canvas{width:100%;height:100%;display:block;image-rendering:pixelated}
+.banda{height:30px;display:flex;align-items:center;gap:8px;padding:0 8px;font-size:12px;color:var(--sub2);width:min(100%, 46vh * 1.5);margin:0 auto}
+#led{width:8px;height:8px;border-radius:50%;background:#3a3a44;flex:none;transition:background .2s,box-shadow .2s}
+#led.ok{background:#3ad16b;box-shadow:0 0 8px #3ad16b}#led.rau{background:#ff4d5e;box-shadow:0 0 8px #ff4d5e}
+#nume{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+#stare{white-space:nowrap;opacity:0;transition:opacity .25s;color:var(--txt);text-shadow:0 1px 2px rgba(0,0,0,.4)}
+body.t-alb #stare{color:#22222b;text-shadow:none}
+#stare.vede{opacity:1}
+
+/* ---------- consola ---------- */
+#pad{flex:1;min-height:0;margin-top:2px;background:var(--deck);border-radius:28px 28px 0 0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr) auto auto auto;
+  grid-template-areas:"dec dec" "l r" "c ab" "jos jos";gap:14px 10px;padding:10px 14px calc(env(safe-area-inset-bottom) + 14px);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+body.stanga #pad{grid-template-areas:"dec dec" "l r" "ab c" "jos jos"}
+.bt{border:0;font:inherit;color:var(--txt);background:linear-gradient(180deg,var(--bt2),var(--bt));touch-action:none;
+  box-shadow:0 4px 0 rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.09);transition:transform .06s,box-shadow .06s,background .06s}
+.bt.apasat{transform:translateY(3px) scale(.97);box-shadow:0 1px 0 rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.09);background:var(--ap);color:#fff}
+.umar{height:56px;font-size:17px;font-weight:600;letter-spacing:.04em}
+.umar.st{grid-area:l;border-radius:25px 10px 10px 10px}.umar.dr{grid-area:r;border-radius:10px 25px 10px 10px}
+.zona{position:relative;display:grid;place-items:center;min-height:0}
+#zonaCruce{grid-area:c}#zonaAB{grid-area:ab}
+/* partea de sus a consolei: grilaj de difuzor + numele jocului (tot zonă moartă, deci nimic important) */
+.decor{grid-area:dec;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 6px;min-height:0;overflow:hidden;pointer-events:none}
+.decor .titlu{flex:1;min-width:0;text-align:center;font-size:13px;font-weight:400;line-height:1.5;letter-spacing:.2em;text-transform:uppercase;color:var(--sub2);opacity:.75;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.grila{flex:none;width:86px;height:min(56px,100%);background:radial-gradient(circle,rgba(0,0,0,.45) 0 2.2px,transparent 2.8px) 0 0/10px 10px;transform:skewX(-14deg)}
+body.t-alb .grila{background-image:radial-gradient(circle,rgba(0,0,0,.22) 0 2.2px,transparent 2.8px)}
+
+#cruce{position:relative;width:var(--cw);aspect-ratio:1;transition:transform .08s,opacity .15s;pointer-events:none}
+#cruce.ascunsa{opacity:.18}
+#cruce .brat,#cruce b{position:absolute;background:linear-gradient(180deg,var(--bt2),var(--bt));box-shadow:0 4px 0 rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.09)}
+#cruce .c-sus{left:33%;top:0;width:34%;height:40%;border-radius:10px 10px 0 0}
+#cruce .c-jos{left:33%;bottom:0;width:34%;height:40%;border-radius:0 0 10px 10px}
+#cruce .c-st{left:0;top:33%;width:40%;height:34%;border-radius:10px 0 0 10px}
+#cruce .c-dr{right:0;top:33%;width:40%;height:34%;border-radius:0 10px 10px 0}
+#cruce b{left:32%;top:32%;width:36%;height:36%;box-shadow:none;background:radial-gradient(circle,rgba(0,0,0,.28) 0 30%,transparent 32%),linear-gradient(180deg,var(--bt2),var(--bt))}
+#cruce .brat.apasat{background:var(--ap)}
+#cruce .brat::after{content:'';position:absolute;inset:0;margin:auto;width:0;height:0;border:7px solid transparent;opacity:.35}
+#cruce .c-sus::after{border-bottom-color:var(--txt);border-top-width:0;top:-30%}
+#cruce .c-jos::after{border-top-color:var(--txt);border-bottom-width:0;top:30%}
+#cruce .c-st::after{border-right-color:var(--txt);border-left-width:0;left:-30%}
+#cruce .c-dr::after{border-left-color:var(--txt);border-right-width:0;left:30%}
+
+#ab{position:relative;width:var(--cw);aspect-ratio:4/5;pointer-events:none}
+.rotund{position:absolute;width:50%;aspect-ratio:1;border-radius:50%;font-size:24px;font-weight:700;color:var(--abt);
+  background:radial-gradient(circle at 38% 30%,var(--ab2),var(--ab) 70%);box-shadow:0 5px 0 rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.18)}
+.rotund.apasat{background:radial-gradient(circle at 38% 30%,var(--ab2),var(--ab) 70%);color:var(--abt);box-shadow:0 1px 0 rgba(0,0,0,.42),0 0 0 4px var(--ap)}
+#ab [data-b=b]{left:0;bottom:6%}#ab [data-b=a]{right:0;top:6%}
+
+.jos{grid-area:jos;display:flex;justify-content:center;align-items:center;gap:10px;padding-top:4px}
+.pilula{height:40px;min-width:74px;padding:0 14px;border-radius:20px;font-size:12px;text-transform:uppercase;letter-spacing:.12em;font-weight:600}
+.pilula.ic{min-width:54px;display:grid;place-items:center}
+.pilula svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#bRapid svg{fill:currentColor;stroke:none}
+#bRapid.activ{background:var(--ap);color:#fff}
+
+/* crucea mobilă: inelul apare unde pui degetul */
+#inel{position:fixed;left:0;top:0;width:calc(var(--cw) * .86);aspect-ratio:1;margin-left:calc(var(--cw) * -.43);margin-top:calc(var(--cw) * -.43);border-radius:50%;
+  border:2px solid color-mix(in srgb,var(--txt) 30%,transparent);background:color-mix(in srgb,var(--txt) 6%,transparent);opacity:0;pointer-events:none;transition:opacity .12s;z-index:4}
+#inel.vede{opacity:1}
+#maner{position:absolute;left:30%;top:30%;width:40%;height:40%;border-radius:50%;background:var(--ap);box-shadow:0 3px 0 rgba(0,0,0,.4)}
+body.t-alb #inel{border-color:rgba(0,0,0,.25);background:rgba(0,0,0,.04)}
+
+/* controller fizic conectat: ecran mare, fără butoane */
+body.controler #pad{display:none}
+body.controler .rama,body.controler .banda{width:min(100%, 80vh * 1.5)}
+
+/* ---------- încărcare și meniu ---------- */
+#incarcare{position:fixed;inset:0;background:#000;display:flex;flex-direction:column;justify-content:center;padding:0 28px;transition:opacity .3s;z-index:5}
+#incarcare.gata{opacity:0;pointer-events:none}
+#incarcare .titlu{font-size:30px;font-weight:300;margin-bottom:18px}
+#incarcare .bara{height:4px;background:#24242c}#incarcare .bara i{display:block;height:100%;width:0;background:var(--acc);transition:width .2s}
+#incarcare .sub,.m .sub{color:#9a9aa8;font-size:13px;margin-top:10px;line-height:1.4}
+#incarcare .btn{margin-top:22px;align-self:flex-start}
+#meniu{position:fixed;inset:0;z-index:6;background:rgba(0,0,0,.94);overflow:auto;touch-action:pan-y;padding:calc(env(safe-area-inset-top) + 40px) 18px calc(env(safe-area-inset-bottom) + 20px);animation:mIn .2s ease-out;color:#f2f2f5}
+@keyframes mIn{from{opacity:0;transform:translateY(12px)}}
+.m h1{font-size:34px;font-weight:300;margin:0 0 4px}.m h2{font-size:14px;text-transform:uppercase;letter-spacing:.05em;margin:24px 0 10px;font-weight:600}
+.m .rand{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:0;background:#24242c;color:#fff;font:inherit;font-size:15px;min-height:46px;padding:0 16px}
+.btn.acc{background:var(--acc)}
+.sloturi{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.slot{background:#1b1b22;display:flex;flex-direction:column}
+.slot .poza{aspect-ratio:3/2;background:#111 center/cover;image-rendering:pixelated;display:grid;place-items:center;color:#5a5a66;font-size:28px;font-weight:200}
+.slot .t{font-size:12px;color:#9a9aa8;padding:6px 8px 4px}
+.slot .rand{padding:0 6px 6px;gap:6px}.slot .btn{flex:1;min-height:44px;font-size:14px;padding:0 6px}
+.m .et{font-size:13px;color:#9a9aa8;margin:14px 0 6px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}.seg .btn{min-height:44px;font-size:14px;padding:0 12px}
+
+/* ---------- telefon culcat: ecranul la mijloc, butoanele pe margini ---------- */
+@media (orientation:landscape){
+  :root{--cw:calc(min(14.5vw, 38vh, 170px) * var(--u))}
+  body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);background:#000}
+  #ecran{position:absolute;inset:0;padding:0;display:flex;justify-content:center}
+  .rama{height:100%;width:auto;border-radius:0;box-shadow:none}
+  .banda{position:absolute;top:6px;left:50%;transform:translateX(-50%);width:auto;height:24px}
+  #stare{background:rgba(0,0,0,.6);color:#fff;padding:3px 10px;border-radius:12px}
+  .banda #nume{display:none}
+  .decor{display:none}
+  #ab{aspect-ratio:1}
+  #pad{position:absolute;inset:0;margin:0;background:none;box-shadow:none;border-radius:0;pointer-events:none;grid-template-columns:calc(var(--cw) + 20px) 1fr calc(var(--cw) + 20px);grid-template-rows:auto 1fr auto;
+    grid-template-areas:"l . r" "c . ab" "jos jos jos";padding:12px max(16px,env(safe-area-inset-right)) 10px max(16px,env(safe-area-inset-left))}
+  body.stanga #pad{grid-template-areas:"l . r" "ab . c" "jos jos jos"}
+  .zona,.bt{pointer-events:auto}
+  .umar.st{justify-self:start}
+  .umar{width:min(150px,100%);opacity:.7}.umar.dr{justify-self:end}
+  #cruce,#ab{opacity:.72}
+  .jos{opacity:.7}.pilula{height:34px}
+}

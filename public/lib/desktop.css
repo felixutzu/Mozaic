@@ -1,0 +1,103 @@
+/* =====================================================================
+   Mozaic pe ecran mare (desktop, tabletă în peisaj, televizor)
+   De la 900 px lățime: tot ecranul, mai multe coloane de plăci, aplicații cu lățime de citire,
+   meniuri centrate, efecte la trecerea mouse-ului.
+   ===================================================================== */
+@media (min-width: 900px) {
+  :root { --gap: 10px; --read: 980px; }
+  html, body { background: #000; }
+  #device { max-width: none; box-shadow: none; }
+
+  /* ---------- ecranul de start ---------- */
+  #start { padding-left: 56px; padding-right: 56px; padding-top: 30px; }
+  #tiles { grid-template-columns: repeat(var(--cols, 8), var(--u)); gap: var(--gap); max-width: calc(var(--cols, 8) * var(--u) + (var(--cols, 8) - 1) * var(--gap)); }
+  #hello { padding-left: 0; }
+  #hello .hi { font-size: 46px; }
+  .sky #hero2 { height: 38vh; min-height: 240px; padding-left: 0; }
+  .sky #hero2 .h-time { font-size: 128px; letter-spacing: -4px; }
+  .sky #hero2 .h-day { font-size: 26px; }
+  #top-apps { top: 40px; right: 56px; font-size: 16px; padding: 10px 12px 10px 18px; }
+  .tile .lbl { font-size: 14px; left: 12px; bottom: 9px; }
+  .tile .badge { font-size: 26px; right: 12px; bottom: 7px; }
+  .tile .big { font-size: 56px; }
+  .tile .mid { font-size: 21px; }
+  .tile .small { font-size: 15px; }
+  .tile .face svg.ic { max-width: 76px; max-height: 76px; }
+
+  /* lista tuturor aplicațiilor: pe coloane */
+  #list { padding-left: 56px; padding-right: 56px; }
+  #applist { columns: 4 260px; column-gap: 40px; }
+  #applist .letter { break-after: avoid; margin-left: 0; }
+  #applist .app-row { break-inside: avoid; padding-left: 0; }
+
+  /* ---------- aplicațiile: lățime de citire, centrate ---------- */
+  .app-head, .pv-heads { padding-left: max(40px, calc((100% - var(--read)) / 2)); padding-right: max(40px, calc((100% - var(--read)) / 2)); }
+  .app-body, .pv-page { padding-left: max(40px, calc((100% - var(--read)) / 2)); padding-right: max(40px, calc((100% - var(--read)) / 2)); }
+  .app-title, .pv-heads button { font-size: 60px; }
+  .appbar { justify-content: center; }
+  .appbar .more { right: max(20px, calc((100% - var(--read)) / 2)); }
+  .es { padding-top: 80px; }
+
+  /* liste cu două coloane unde sunt doar rânduri simple */
+  .grid3 { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 8px; }
+
+  /* ---------- bara de jos: centrată, mai discretă ---------- */
+  #nav { justify-content: center; gap: 80px; }
+  #nav button { width: 90px; }
+
+  /* ---------- dialoguri, meniuri, mesaje ---------- */
+  .dialog { display: flex; align-items: center; justify-content: center; }
+  .dialog .box { width: min(560px, 92vw); max-height: 86vh; overflow: auto; box-shadow: 0 30px 80px rgba(0,0,0,.7); }
+  .toast { left: 50%; right: auto; transform: translateX(-50%); width: min(560px, 92vw); }
+  #tasks { justify-content: center; }
+
+  /* ---------- ecranul de blocare ---------- */
+  .lock-clock { left: 64px; bottom: 90px; }
+  #lk-time { font-size: 150px; }
+  #lk-day, #lk-date { font-size: 38px; }
+  #lk-extra { left: auto; right: 64px; bottom: 96px; width: 380px; }
+  #login { left: 50%; right: auto; bottom: 50%; transform: translate(-50%, 50%); width: 440px; padding: 30px 32px; animation: none; box-shadow: 0 30px 90px rgba(0,0,0,.8); }
+
+  /* ---------- mouse ---------- */
+  @media (hover: hover) {
+    .tile:hover { filter: brightness(1.12); outline: 2px solid rgba(255,255,255,.35); outline-offset: -2px; }
+    .item:hover, .app-row:hover, .sheet-it:hover { background: rgba(255,255,255,.06); }
+    .round:hover, .btn:hover { border-color: var(--accent); }
+    #nav button:hover { opacity: 1; background: rgba(255,255,255,.08); }
+    .pv-heads button:hover { color: var(--fg); }
+    * { scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.25) transparent; }
+    .page, .pv-page, .app-body { scrollbar-width: thin; }
+    .page::-webkit-scrollbar, .pv-page::-webkit-scrollbar, .app-body::-webkit-scrollbar { display: block; width: 8px; }
+    ::-webkit-scrollbar-thumb { background: rgba(255,255,255,.22); border-radius: 4px; }
+  }
+}
+@media (min-width: 1600px) {
+  :root { --read: 1100px; }
+  #start, #list { padding-left: 80px; padding-right: 80px; }
+}
+
+/* ---------- lățimea fiecărei aplicații pe ecran mare ---------- */
+@media (min-width: 900px) {
+  #device:has(#apps > .app:not(.hidden-app)) #apps { background: rgba(0,0,0,.82); }
+  .app[data-w="win"] { left: max(0px, calc((100% - 1180px) / 2)); right: max(0px, calc((100% - 1180px) / 2)); box-shadow: 0 0 0 1px #1c1c1c, 0 0 120px rgba(0,0,0,.9); }
+  .app[data-w="narrow"] { left: max(0px, calc((100% - 560px) / 2)); right: max(0px, calc((100% - 560px) / 2)); box-shadow: 0 0 0 1px #1c1c1c, 0 0 120px rgba(0,0,0,.9); }
+  .app[data-w="narrow"] .app-head, .app[data-w="narrow"] .pv-heads, .app[data-w="narrow"] .app-body, .app[data-w="narrow"] .pv-page { padding-left: 20px; padding-right: 20px; }
+  .app[data-w="narrow"] .app-title, .app[data-w="narrow"] .pv-heads button { font-size: 48px; }
+  .app[data-w="full"] .app-head, .app[data-w="full"] .pv-heads, .app[data-w="full"] .app-body, .app[data-w="full"] .pv-page { padding-left: 40px; padding-right: 40px; }
+  /* aplicații care arătau întinse */
+  .bb-grid { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)) !important; }
+  .cc-gauges { grid-template-columns: repeat(4, 1fr) !important; }
+  .layer { left: max(0px, calc((100% - 1180px) / 2)); right: max(0px, calc((100% - 1180px) / 2)); }
+  .layer.viewer, .layer.bb-layer, .layer.tvp-layer { left: 0; right: 0; }
+}
+
+/* ---------- tabletă / fereastră îngustă de calculator (600–899 px): tot ecranul, 6 coloane ---------- */
+@media (min-width: 600px) and (max-width: 899px) {
+  #device { max-width: none; box-shadow: none; }
+  #start { padding-left: 24px; padding-right: 24px; }
+  #tiles { grid-template-columns: repeat(var(--cols, 6), var(--u)); }
+  #applist { columns: 2 260px; column-gap: 24px; }
+  .app-head, .pv-heads, .app-body, .pv-page { padding-left: max(20px, calc((100% - 760px) / 2)); padding-right: max(20px, calc((100% - 760px) / 2)); }
+  .dialog { display: flex; align-items: center; justify-content: center; }
+  .dialog .box { width: min(560px, 92vw); }
+}

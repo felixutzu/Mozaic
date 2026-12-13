@@ -1,0 +1,4 @@
+mGBA — emulator Game Boy Advance, de Vicki Pfau și colaboratorii (https://mgba.io)
+Licență: Mozilla Public License 2.0 (https://www.mozilla.org/MPL/2.0/)
+Port WebAssembly: @thenick775/mgba-wasm 2.7.1 (https://github.com/thenick775/mgba/tree/feature/wasm), MPL-2.0.
+Codul sursă: https://github.com/thenick775/mgba — fișierele de aici sunt nemodificate.

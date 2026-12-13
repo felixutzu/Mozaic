@@ -1,0 +1,12 @@
+services:
+  db:
+    image: postgres:16.4
+    ports: ["5432:5432"]
+    environment:
+      POSTGRES_PASSWORD:
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+  cache:
+    image: redis
+volumes:
+  pgdata: {}

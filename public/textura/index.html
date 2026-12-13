@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Mozaic · texturi 3D (demo)</title>
+<style>
+  :root { --u: 90px; --g: 8px; }
+  * { box-sizing: border-box; margin: 0; -webkit-tap-highlight-color: transparent; }
+  html, body { background: #000; color: #fff; font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; overscroll-behavior: none; }
+  body { min-height: 100vh; }
+  header { position: relative; z-index: 2; padding: calc(20px + env(safe-area-inset-top)) 16px 8px; }
+  header h1 { font-weight: 300; font-size: 40px; letter-spacing: -1px; }
+  header p { opacity: .65; font-size: 14px; margin-top: 4px; line-height: 1.4; max-width: 560px; }
+  #grid { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(var(--cols, 4), var(--u)); grid-auto-rows: var(--u); gap: var(--g);
+    padding: 12px 12px 120px; justify-content: center; grid-auto-flow: row dense; }
+  .t { position: relative; z-index: 1; touch-action: none; user-select: none; -webkit-user-select: none; border-radius: 4px; overflow: hidden; }
+  .t.w { grid-column: span 4; grid-row: span 2; }
+  .t.m { grid-column: span 2; grid-row: span 2; }
+  .t.s { grid-column: span 1; grid-row: span 1; }
+  .t.flat { background: var(--c); }
+  .t[data-tex]:not(.tex-live) { background: #333; }
+  .t .lb { position: absolute; left: 10px; bottom: 8px; font-size: 14px; text-shadow: 0 1px 3px rgba(0,0,0,.8); pointer-events: none; }
+  .t .big { position: absolute; left: 12px; top: 8px; font-size: 44px; font-weight: 200; text-shadow: 0 2px 8px rgba(0,0,0,.6); pointer-events: none; }
+  #hud { position: fixed; right: 10px; left: 10px; flex-wrap: wrap; justify-content: flex-end; bottom: calc(10px + env(safe-area-inset-bottom)); z-index: 5; display: flex; gap: 8px; align-items: center; }
+  #hud button { min-height: 44px; padding: 0 16px; border-radius: 22px; border: 0; background: rgba(40,40,40,.9); color: #fff; font: inherit; font-size: 14px; }
+  #fps { font: 12px monospace; background: rgba(0,0,0,.7); padding: 4px 8px; border-radius: 8px; }
+  #nogl { display: none; position: relative; z-index: 2; margin: 20px 16px; padding: 14px; background: #a20025; }
+</style>
+</head>
+<body>
+<header>
+  <h1>texturi 3D</h1>
+  <p>Trage cu degetul peste plăci pentru a testa texturile interactive.</p>
+</header>
+<div id="nogl">Browserul nu are WebGL — plăcile rămân cu culori simple.</div>
+<div id="grid">
+  <div class="t m" data-tex="bule" data-pal="clar"><span class="lb">bule</span></div>
+  <div class="t m" data-tex="gheata" data-pal="lac"><span class="lb">gheață</span></div>
+  <div class="t m" data-tex="zapada" data-pal="zi"><span class="lb">zăpadă</span></div>
+  <div class="t m" data-tex="sticla" data-pal="clara"><span class="lb">sticlă</span></div>
+  <div class="t s flat" style="--c:#1ba1e2"><span class="lb">e-mail</span></div>
+  <div class="t s flat" style="--c:#d80073"><span class="lb">poze</span></div>
+  <div class="t s flat" style="--c:#60a917"><span class="lb">hartă</span></div>
+  <div class="t s flat" style="--c:#fa6800"><span class="lb">muzică</span></div>
+  <div class="t m" data-tex="squishy" data-pal="roz"><span class="lb">squishy · roz</span></div>
+  <div class="t m" data-tex="squishy" data-pal="menta"><span class="lb">squishy · mentă</span></div>
+</div>
+<div id="hud"><span id="fps" hidden></span><button id="q">calitate: auto</button><button id="snd">sunet: pornit</button><button id="pause">texturi: pornite</button></div>
+<script src="../lib/texturi.js"></script>
+<script src="../lib/tex/_mesh.js"></script>
+<script src="../lib/tex/squishy.js"></script>
+<script src="../lib/tex/bule.js"></script>
+<script src="../lib/tex/sticla.js"></script>
+<script src="../lib/tex/gheata.js"></script>
+<script src="../lib/tex/zapada.js"></script>
+<script>
+'use strict';
+(() => {
+const nogl = document.getElementById('nogl');
+const store = (k, v) => { try { v === undefined ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) { /* ok */ } };
+const get = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+let quality = get('tx-q') || 'auto', soundOn = get('tx-snd') !== '0', off = false;
+const grid = document.getElementById('grid');
+const fpsEl = document.getElementById('fps'); if (/fps/.test(location.search)) fpsEl.hidden = false;
+MZTex.mount({ parent: document.body, before: document.querySelector('header'), fixed: true });
+MZTex.setQuality(quality); MZTex.setSound(soundOn);
+// orice textură/paletă înregistrată care nu are placă fixă primește automat una; ?doar=tip arată doar acel tip
+{
+  const have = new Set([...grid.querySelectorAll('.t[data-tex]')].map(el => el.dataset.tex + ':' + el.dataset.pal));
+  const only = new URLSearchParams(location.search).get('doar');
+  for (const T of MZTex.types()) for (const p of T.palettes) {
+    if (have.has(T.id + ':' + p.id)) continue;
+    const el = document.createElement('div'); el.className = 't m'; el.dataset.tex = T.id; el.dataset.pal = p.id;
+    const lb = document.createElement('span'); lb.className = 'lb'; lb.textContent = T.name + (T.palettes.length > 1 ? ' · ' + p.name : ''); el.append(lb); grid.append(el);
+  }
+  if (only) grid.querySelectorAll('.t').forEach(el => { if (el.dataset.tex !== only) el.remove(); else el.classList.replace('s', 'm'); });
+}
+const tiles = [...document.querySelectorAll('.t[data-tex]')];
+let anyLive = false;
+for (const el of tiles) if (MZTex.attach(el, el.dataset.tex + ':' + el.dataset.pal)) anyLive = true;
+if (!anyLive) nogl.style.display = 'block';
+
+// contor de cadre (?fps): numără cadrele reale desenate de motor (rAF doar cât se mișcă ceva)
+if (!fpsEl.hidden) {
+  let n = 0, t0 = performance.now(), idle = 0; const raf = window.requestAnimationFrame;
+  window.requestAnimationFrame = f => raf.call(window, t => { n++; f(t); });
+  setInterval(() => { const t = performance.now(); fpsEl.textContent = n ? Math.round(n * 1000 / (t - t0)) + ' fps · activ' : 'în repaus · 0 fps'; n = 0; t0 = t; }, 500);
+}
+addEventListener('resize', () => layout());
+function layout() {
+  const w = innerWidth, u = w < 600 ? Math.floor((w - 24 - 24) / 4) : w < 1000 ? 110 : 130;
+  const cols = w < 600 ? 4 : Math.max(4, Math.floor((Math.min(w, 1400) - 24) / (u + 8)));
+  document.documentElement.style.setProperty('--u', u + 'px'); document.documentElement.style.setProperty('--cols', cols);
+  MZTex.hold(150);
+}
+layout();
+const sb = document.getElementById('snd');
+sb.textContent = 'sunet: ' + (soundOn ? 'pornit' : 'oprit');
+sb.onclick = () => { soundOn = !soundOn; store('tx-snd', soundOn ? '1' : '0'); MZTex.setSound(soundOn); sb.textContent = 'sunet: ' + (soundOn ? 'pornit' : 'oprit'); };
+const qb = document.getElementById('q'), pb = document.getElementById('pause');
+qb.textContent = 'calitate: ' + quality;
+qb.onclick = () => { quality = { auto: 'mica', mica: 'mare', mare: 'auto' }[quality]; store('tx-q', quality); MZTex.setQuality(quality); qb.textContent = 'calitate: ' + quality; };
+pb.onclick = () => { off = !off; MZTex.setEnabled(!off); pb.textContent = 'texturi: ' + (off ? 'oprite' : 'pornite'); };
+})();
+</script>
+</body>
+</html>

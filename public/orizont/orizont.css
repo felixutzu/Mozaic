@@ -1,0 +1,372 @@
+/* =====================================================================
+   Orizont — un desktop de calculator, făcut pentru telefon.
+   Bară de meniu sus, Dock jos, ferestre, lansator, căutare, centru de control.
+   Totul e scris sub html.oz; animațiile mișcă doar transform/opacity (rulează pe GPU).
+   html.oz-lite = fără sticlă (blur), pentru telefoane mai slabe.
+   ===================================================================== */
+html.oz {
+  --font: system-ui, -apple-system, "Segoe UI Variable", "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", sans-serif;
+  --bar: 30px;
+  --r: 14px;
+  --glass: rgba(28, 30, 40, .58);
+  --glass-solid: #1d1f29;
+  --glass-line: rgba(255, 255, 255, .12);
+  --spring: cubic-bezier(.2, .9, .25, 1.12);
+  --ease: cubic-bezier(.2, .8, .2, 1);
+}
+html.oz #device { max-width: none; box-shadow: none; background: #0b0d18; --bg: #17181f; --panel: #23252f; --fg: #f2f3f7; --sub: #9a9caa; --line: rgba(255,255,255,.09); }
+html.oz #device.light { --bg: #f6f6f8; --panel: #e7e8ee; --fg: #16171c; --sub: #6b6d78; --line: rgba(0,0,0,.09); }
+html.oz body { font-family: var(--font); letter-spacing: -.005em; }
+html.oz #status, html.oz #nav, html.oz #home, html.oz #tasks { display: none !important; }
+
+/* ---------- Fundal ---------- */
+#oz-wall { position: absolute; inset: -40px; z-index: 0; overflow: hidden; background: var(--wb, linear-gradient(160deg, #1b2150, #0c0f22 60%, #07080f)); transition: transform .6s var(--ease); }
+#oz-wall .photo { position: absolute; inset: 40px; background-size: cover; background-position: center; opacity: 0; transition: opacity .8s; }
+#oz-wall.has-photo .photo { opacity: 1; }
+#oz-wall.has-photo .blob { display: none; }
+#oz-wall .blob { position: absolute; width: 90vmax; height: 90vmax; border-radius: 50%; will-change: transform; opacity: .85;
+  background: radial-gradient(closest-side, var(--c), transparent); animation: ozDrift 46s ease-in-out infinite alternate; }
+#oz-wall .b1 { --c: var(--w1, #ff7a59); left: -35vmax; top: -30vmax; }
+#oz-wall .b2 { --c: var(--w2, #7b5cff); right: -40vmax; top: 10vh; animation-duration: 58s; animation-delay: -20s; }
+#oz-wall .b3 { --c: var(--w3, #19c3c9); left: -10vmax; bottom: -55vmax; animation-duration: 70s; animation-delay: -35s; }
+@keyframes ozDrift { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(14vmax, 9vmax) scale(1.15); } 100% { transform: translate(-6vmax, 16vmax) scale(.92); } }
+html.oz-lite #oz-wall .blob { animation: none; }
+html.oz.has-app #oz-wall .blob { animation-play-state: paused; }
+
+/* ---------- Bara de meniu ---------- */
+#oz-bar { position: absolute; top: 0; left: 0; right: 0; height: var(--bar); z-index: 50; display: flex; align-items: center; gap: 2px; padding: 0 6px;
+  color: #fff; font-size: 13.5px; background: rgba(12, 14, 24, .38); -webkit-backdrop-filter: blur(22px) saturate(1.6); backdrop-filter: blur(22px) saturate(1.6);
+  border-bottom: 1px solid rgba(255,255,255,.06); transition: background .3s; user-select: none; }
+html.oz-lite #oz-bar { background: rgba(14, 16, 26, .92); -webkit-backdrop-filter: none; backdrop-filter: none; }
+html.oz.has-app #oz-bar { background: rgba(14, 16, 26, .82); }
+#oz-bar button { height: 24px; padding: 0 8px; border-radius: 6px; display: flex; align-items: center; gap: 6px; white-space: nowrap; transition: background .12s; }
+#oz-bar button:active, #oz-bar button.open { background: rgba(255,255,255,.18); }
+#oz-bar svg { width: 16px; height: 16px; }
+#oz-bar .logo { width: 30px; justify-content: center; padding: 0; }
+#oz-bar .logo i { width: 15px; height: 15px; border-radius: 50%; background: conic-gradient(from 200deg, #ffb347, #ff5f6d, #845ef7, #22d3ee, #ffb347);
+  box-shadow: 0 0 0 1.5px rgba(255,255,255,.9) inset; display: block; }
+#oz-bar .appname { font-weight: 700; max-width: 42vw; overflow: hidden; text-overflow: ellipsis; display: block; line-height: 24px; }
+#oz-bar .menus { display: flex; gap: 0; }
+#oz-bar .sp { flex: 1; }
+#oz-bar .clock { font-variant-numeric: tabular-nums; font-weight: 500; }
+#oz-bar .cc { position: relative; }
+#oz-bar .cc b { position: absolute; top: 1px; right: 2px; min-width: 15px; height: 15px; border-radius: 8px; background: #ff453a; font-size: 10px; line-height: 15px; text-align: center; padding: 0 3px; transform: scale(0); transition: transform .3s var(--spring); }
+#oz-bar .cc b.on { transform: scale(1); }
+#oz-bar .lights { display: none; gap: 7px; padding: 0 6px 0 4px; }
+#oz-bar .lights button { width: 22px; height: 22px; padding: 0; border-radius: 50%; justify-content: center; }
+#oz-bar .lights button i { width: 13px; height: 13px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 10px; font-weight: 800; color: rgba(0,0,0,.6); line-height: 1; }
+.oz-x { background: #ff5f57; } .oz-m { background: #febc2e; } .oz-f { background: #28c840; }
+html.oz.has-app:not(.wide) #oz-bar .lights { display: flex; animation: ozPop .3s var(--spring); }
+html.oz.wide #oz-bar .menus { display: flex; }
+html.oz:not(.wide) #oz-bar .menus { display: none; }
+html.oz-locked #oz-bar, html.oz-locked #oz-dock, html.oz-locked #oz-desk, html.oz-locked #oz-pill { opacity: 0; pointer-events: none; }
+
+/* ---------- Meniuri derulante (bara de sus, meniuri contextuale) ---------- */
+.oz-menu { position: absolute; z-index: 85; min-width: 220px; max-width: calc(100vw - 16px); padding: 5px; border-radius: 12px; color: var(--fg);
+  background: color-mix(in srgb, var(--glass-solid) 80%, transparent); -webkit-backdrop-filter: blur(28px) saturate(1.8); backdrop-filter: blur(28px) saturate(1.8);
+  border: 1px solid var(--glass-line); box-shadow: 0 18px 50px rgba(0,0,0,.45), 0 0 0 .5px rgba(0,0,0,.5);
+  transform-origin: top left; animation: ozMenu .18s var(--ease); font-size: 14.5px; }
+#device.light .oz-menu { background: rgba(246,246,250,.86); --glass-line: rgba(0,0,0,.1); }
+html.oz-lite .oz-menu { background: var(--glass-solid); -webkit-backdrop-filter: none; backdrop-filter: none; }
+#device.light .oz-menu { color: #16171c; }
+@keyframes ozMenu { from { opacity: 0; transform: scale(.94) translateY(-6px); } }
+.oz-menu button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 36px; padding: 0 10px; border-radius: 7px; text-align: left; }
+.oz-menu button:active, .oz-menu button:hover { background: var(--accent); color: #fff; }
+.oz-menu button svg { width: 17px; height: 17px; flex: none; opacity: .9; }
+.oz-menu button .k { margin-left: auto; opacity: .5; font-size: 12.5px; }
+.oz-menu button.danger { color: #ff6961; } .oz-menu button.danger:active, .oz-menu button.danger:hover { background: #ff453a; color: #fff; }
+.oz-menu hr { border: 0; height: 1px; background: var(--glass-line); margin: 5px 8px; }
+.oz-menu .hd { font-size: 12px; opacity: .55; padding: 6px 10px 2px; font-weight: 600; }
+
+/* ---------- Iconițe de aplicații (pătrate rotunjite, colorate) ---------- */
+.oz-ic { --c: var(--accent); width: 54px; height: 54px; border-radius: 27%; display: grid; place-items: center; color: #fff; flex: none; position: relative;
+  background: var(--c); background: linear-gradient(155deg, color-mix(in srgb, var(--c) 62%, #fff) 0%, var(--c) 48%, color-mix(in srgb, var(--c) 72%, #000) 100%);
+  box-shadow: 0 1px 0 rgba(255,255,255,.35) inset, 0 -1px 0 rgba(0,0,0,.18) inset, 0 6px 14px -6px rgba(0,0,0,.55); }
+.oz-ic svg { width: 54%; height: 54%; stroke-width: 1.8; filter: drop-shadow(0 1px 1px rgba(0,0,0,.25)); }
+.oz-ic::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(180deg, rgba(255,255,255,.22), transparent 46%); pointer-events: none; }
+
+/* ---------- Desktop: ceas mare + widgeturi ---------- */
+#oz-desk { position: absolute; top: var(--bar); left: 0; right: 0; bottom: 0; z-index: 2; overflow-y: auto; overflow-x: hidden; padding: 18px 16px 130px;
+  scrollbar-width: none; overscroll-behavior: contain; transition: opacity .35s, transform .45s var(--ease); }
+#oz-desk::-webkit-scrollbar { display: none; }
+html.oz.has-app:not(.wide) #oz-desk { opacity: 0; transform: scale(.94); pointer-events: none; }
+#oz-hero { color: #fff; text-shadow: 0 2px 18px rgba(0,0,0,.25); padding: 6px 6px 16px; }
+#oz-hero .d { font-size: 17px; font-weight: 600; opacity: .9; }
+#oz-hero .t { font-size: 84px; font-weight: 700; line-height: .95; letter-spacing: -3px; font-variant-numeric: tabular-nums; display: flex; }
+#oz-hero .t span { display: inline-block; }
+#oz-hero .t span.roll { animation: ozRoll .5s var(--spring); }
+@keyframes ozRoll { from { transform: translateY(-40%); opacity: 0; } }
+#oz-hero .g { font-size: 15px; opacity: .8; margin-top: 8px; min-height: 20px; }
+#oz-wid { --u: calc((min(100vw, 520px) - 32px - 3 * 12px) / 4); display: grid; grid-template-columns: repeat(4, var(--u)); grid-auto-rows: var(--u); gap: 12px; grid-auto-flow: dense; }
+#oz-wid .tile { border-radius: 22px; color: #fff; background: rgba(20, 22, 34, .42); -webkit-backdrop-filter: blur(24px) saturate(1.5); backdrop-filter: blur(24px) saturate(1.5);
+  border: 1px solid rgba(255,255,255,.12); box-shadow: 0 10px 30px -14px rgba(0,0,0,.6); transition: transform .25s var(--spring); }
+html.oz-lite #oz-wid .tile { background: color-mix(in srgb, var(--tc, var(--accent)) 30%, #12131c); -webkit-backdrop-filter: none; backdrop-filter: none; }
+#oz-wid .tile::before { content: ""; position: absolute; inset: 0; background: linear-gradient(150deg, color-mix(in srgb, var(--tc, var(--accent)) 55%, transparent), transparent 70%); opacity: .55; pointer-events: none; }
+#oz-wid .tile:active { transform: scale(.96); }
+#oz-wid .tile .lbl { font-weight: 600; font-size: 12.5px; left: 12px; bottom: 9px; opacity: .85; }
+#oz-wid .tile .face { padding: 12px 12px 28px; }
+#oz-wid .tile .face.front svg.ic { width: 36%; height: 36%; }
+#oz-wid .tile .roll { transition: transform .8s var(--ease); }
+#oz-wid .tile .badge { right: 12px; bottom: 6px; font-size: 18px; font-weight: 600; }
+#oz-wid .tile.s .lbl { display: none; }
+#oz-wid .tile.edit { animation: ozWiggle .3s ease-in-out infinite alternate; }
+@keyframes ozWiggle { from { transform: rotate(-1.2deg); } to { transform: rotate(1.2deg); } }
+#oz-wid .add { grid-column: span 4; height: 46px; border-radius: 23px; background: rgba(255,255,255,.1); color: #fff; font-weight: 600; font-size: 14px; display: flex; align-items: center; justify-content: center; gap: 8px; align-self: center; }
+#oz-wid .add svg { width: 18px; height: 18px; }
+
+/* ---------- Dock ---------- */
+#oz-dock { position: absolute; left: 50%; bottom: calc(8px + var(--safe-b)); z-index: 40; transform: translateX(-50%); display: flex; align-items: flex-end; gap: 8px;
+  padding: 8px 10px; border-radius: 26px; max-width: calc(100vw - 16px);
+  background: rgba(30, 32, 46, .38); -webkit-backdrop-filter: blur(26px) saturate(1.7); backdrop-filter: blur(26px) saturate(1.7);
+  border: 1px solid rgba(255,255,255,.16); box-shadow: 0 20px 50px -18px rgba(0,0,0,.7);
+  transition: transform .4s var(--spring), opacity .25s; touch-action: none; }
+html.oz-lite #oz-dock { background: rgba(26, 28, 40, .94); -webkit-backdrop-filter: none; backdrop-filter: none; }
+html.oz.has-app:not(.wide) #oz-dock { transform: translate(-50%, 140%); opacity: 0; pointer-events: none; }
+html.oz.has-app:not(.wide) #oz-dock.peek { transform: translateX(-50%); opacity: 1; pointer-events: auto; }
+#oz-dock .di { position: relative; width: 50px; height: 50px; flex: none; transform-origin: 50% 100%; transition: transform .22s var(--spring); }
+#oz-dock .di .oz-ic { width: 50px; height: 50px; }
+#oz-dock .di .dot { position: absolute; left: 50%; bottom: -6px; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: rgba(255,255,255,.85); opacity: 0; transition: opacity .3s; }
+#oz-dock .di.run .dot { opacity: 1; }
+#oz-dock .di .tip { position: absolute; left: 50%; bottom: calc(100% + 12px); transform: translateX(-50%); white-space: nowrap; padding: 4px 10px; border-radius: 8px;
+  background: rgba(30,30,36,.9); color: #fff; font-size: 12.5px; opacity: 0; pointer-events: none; transition: opacity .15s; }
+#oz-dock.mag .di.near .tip { opacity: 1; }
+#oz-dock .sep { width: 1px; align-self: stretch; margin: 4px 2px; background: rgba(255,255,255,.22); flex: none; }
+#oz-dock .di.bounce { animation: ozBounce .55s var(--spring) 2; }
+@keyframes ozBounce { 40% { transform: translateY(-18px); } }
+@media (max-width: 420px) {
+  #oz-dock { gap: 6px; padding: 7px 8px; border-radius: 24px; }
+  #oz-dock .di, #oz-dock .di .oz-ic { width: 46px; height: 46px; }
+}
+@media (max-width: 370px) { #oz-dock .di, #oz-dock .di .oz-ic { width: 41px; height: 41px; } }
+
+/* Pastila de jos (pe telefon, când e deschisă o aplicație) */
+#oz-pill { position: absolute; left: 0; right: 0; bottom: 0; height: calc(18px + var(--safe-b)); z-index: 41; display: none; touch-action: none; background: var(--bg); }
+#oz-pill i { position: absolute; left: 50%; top: 6px; width: 132px; height: 5px; margin-left: -66px; border-radius: 3px; background: var(--fg); opacity: .45; transition: transform .2s, opacity .2s; }
+#oz-pill.act i { opacity: .8; transform: scaleX(1.12); }
+html.oz.has-app:not(.wide) #oz-pill { display: block; }
+
+/* ---------- Ferestre ---------- */
+#oz-wins { position: absolute; inset: 0; z-index: 20; pointer-events: none; }
+.ozw { position: absolute; top: var(--bar); left: 0; right: 0; bottom: calc(18px + var(--safe-b)); pointer-events: auto; background: var(--bg); color: var(--fg);
+  border-radius: 14px 14px 0 0; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 0 0 .5px rgba(0,0,0,.6), 0 -6px 30px rgba(0,0,0,.35); transform-origin: 50% 50%; contain: layout paint; }
+.ozw.min { display: none; }
+.ozw > .app { position: relative !important; inset: auto !important; flex: 1; min-height: 0; animation: none !important; transform: none !important; background: transparent; }
+.ozw-tb { flex: none; height: 38px; display: none; align-items: center; gap: 8px; padding: 0 12px; user-select: none; touch-action: none; cursor: default;
+  background: color-mix(in srgb, var(--bg) 92%, var(--fg)); border-bottom: 1px solid var(--line); font-size: 13.5px; font-weight: 600; }
+.ozw-tb .lights { display: flex; gap: 8px; }
+.ozw-tb .lights button { width: 13px; height: 13px; border-radius: 50%; display: grid; place-items: center; font-size: 9px; font-weight: 900; color: transparent; line-height: 1; }
+.ozw-tb:hover .lights button { color: rgba(0,0,0,.55); }
+.ozw:not(.focus) .ozw-tb .lights button { background: color-mix(in srgb, var(--fg) 22%, var(--bg)); }
+.ozw-tb .ttl { flex: 1; text-align: center; display: flex; justify-content: center; align-items: center; gap: 7px; margin-right: 58px; opacity: .85; overflow: hidden; white-space: nowrap; }
+.ozw-tb .ttl .oz-ic { width: 18px; height: 18px; border-radius: 5px; box-shadow: none; }
+.ozw-shield { position: absolute; inset: 0; z-index: 9; display: none; }
+.ozw .rs { position: absolute; right: 0; bottom: 0; width: 18px; height: 18px; cursor: nwse-resize; z-index: 8; display: none; touch-action: none; }
+
+/* ecran mare: ferestre adevărate, care se mută și se redimensionează */
+html.oz.wide .ozw { top: auto; left: auto; right: auto; bottom: auto; border-radius: 12px; box-shadow: 0 0 0 .5px rgba(0,0,0,.6), 0 28px 70px -10px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.06) inset; }
+html.oz.wide .ozw:not(.focus) { box-shadow: 0 0 0 .5px rgba(0,0,0,.6), 0 14px 34px -12px rgba(0,0,0,.45); }
+html.oz.wide .ozw-tb { display: flex; }
+html.oz.wide .ozw .rs { display: block; }
+html.oz.wide .ozw.max { left: 0 !important; top: var(--bar) !important; width: 100% !important; height: calc(100% - var(--bar)) !important; border-radius: 0; }
+html.oz.wide #oz-desk { right: auto; width: 420px; padding-bottom: 120px; }
+html.oz.wide #oz-wid { --u: 84px; }
+html.oz.wide .ozw.drag { transition: none; opacity: .96; }
+
+/* Toate ferestrele (privire de ansamblu) */
+#oz-expo { position: absolute; inset: 0; z-index: 19; background: rgba(6, 8, 16, .55); opacity: 0; transition: opacity .3s; pointer-events: none; }
+html.oz.expo #oz-expo { opacity: 1; pointer-events: auto; }
+html.oz.expo .ozw { display: flex !important; transition: transform .42s var(--ease), opacity .3s, border-radius .3s; border-radius: 18px; box-shadow: 0 20px 60px -10px rgba(0,0,0,.7); }
+html.oz.expo .ozw-shield { display: block; }
+html.oz.expo .ozw.nox { display: none !important; }
+.oz-expo-all { position: absolute; left: 50%; bottom: calc(26px + var(--safe-b)); transform: translateX(-50%); z-index: 22; height: 38px; padding: 0 18px; border-radius: 19px;
+  background: rgba(255,255,255,.16); color: #fff; font-weight: 600; font-size: 14px; -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); animation: ozFade .3s .2s backwards; }
+.oz-expo-all:active { background: #ff453a; }
+html.oz.wide .oz-expo-all { bottom: 100px; }
+html.oz.expo #oz-desk { opacity: .25 !important; }
+.oz-expo-lbl { position: absolute; z-index: 21; display: flex; align-items: center; gap: 8px; color: #fff; font-weight: 600; font-size: 14px; transform: translateX(-50%); white-space: nowrap; animation: ozFade .3s .15s backwards; }
+.oz-expo-lbl .oz-ic { width: 26px; height: 26px; border-radius: 8px; }
+.oz-expo-lbl .xx { width: 28px; height: 28px; border-radius: 50%; background: rgba(255,255,255,.18); display: grid; place-items: center; font-size: 15px; }
+.oz-expo-empty { position: absolute; inset: 0; display: grid; place-items: center; color: #fff; opacity: .7; font-size: 17px; }
+@keyframes ozFade { from { opacity: 0; } }
+
+/* ---------- Lansatorul (toate aplicațiile) ---------- */
+#oz-launch { position: absolute; inset: 0; z-index: 60; display: flex; flex-direction: column; color: #fff;
+  background: rgba(10, 12, 24, .55); -webkit-backdrop-filter: blur(30px) saturate(1.5); backdrop-filter: blur(30px) saturate(1.5); animation: ozFade .22s; }
+html.oz-lite #oz-launch { background: rgba(12, 14, 26, .96); -webkit-backdrop-filter: none; backdrop-filter: none; }
+#oz-launch.bye { opacity: 0; transition: opacity .2s; }
+#oz-launch .q { margin: calc(var(--bar) + 14px) auto 6px; width: min(340px, calc(100% - 40px)); height: 38px; border-radius: 19px; border: 1px solid rgba(255,255,255,.18);
+  background: rgba(255,255,255,.12); color: #fff; padding: 0 16px 0 38px; font-size: 15px; outline: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-opacity='.7' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-4-4'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-size: 17px; background-position: 13px center; flex: none; }
+#oz-launch .q::placeholder { color: rgba(255,255,255,.6); }
+#oz-launch .q:focus { border-color: var(--accent); }
+#oz-launch .cats { display: flex; gap: 6px; overflow-x: auto; padding: 8px 16px 6px; flex: none; scrollbar-width: none; justify-content: safe center; }
+#oz-launch .cats::-webkit-scrollbar { display: none; }
+#oz-launch .cats button { flex: none; height: 30px; padding: 0 13px; border-radius: 15px; font-size: 13px; font-weight: 600; background: rgba(255,255,255,.1); transition: background .15s, transform .15s; }
+#oz-launch .cats button.on { background: #fff; color: #111; }
+#oz-launch .grid { flex: 1; overflow-y: auto; padding: 10px 14px 110px; display: grid; grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); gap: 16px 6px; align-content: start;
+  max-width: 980px; width: 100%; margin: 0 auto; scrollbar-width: none; animation: ozZoom .34s var(--ease); }
+#oz-launch .grid::-webkit-scrollbar { display: none; }
+@keyframes ozZoom { from { transform: scale(1.08); opacity: 0; } }
+#oz-launch .ga { display: flex; flex-direction: column; align-items: center; gap: 7px; font-size: 12px; font-weight: 500; text-align: center; line-height: 1.2; padding: 4px 2px; transition: transform .2s var(--spring); }
+#oz-launch .ga:active { transform: scale(.88); }
+#oz-launch .ga .oz-ic { width: 58px; height: 58px; }
+#oz-launch .ga span { max-width: 84px; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; text-shadow: 0 1px 4px rgba(0,0,0,.4); }
+#oz-launch .gh { grid-column: 1 / -1; font-size: 13px; font-weight: 700; opacity: .6; margin: 8px 6px -6px; text-transform: uppercase; letter-spacing: .06em; }
+#oz-launch .none { grid-column: 1 / -1; text-align: center; opacity: .7; padding: 40px 0; }
+
+/* ---------- Căutarea rapidă ---------- */
+#oz-spot { position: absolute; inset: 0; z-index: 70; background: rgba(0,0,0,.25); animation: ozFade .15s; }
+#oz-spot .box { position: absolute; left: 50%; top: calc(var(--bar) + 9vh); transform: translateX(-50%); width: min(620px, calc(100% - 20px)); border-radius: 16px; overflow: hidden; color: var(--fg);
+  background: color-mix(in srgb, var(--glass-solid) 82%, transparent); -webkit-backdrop-filter: blur(30px) saturate(1.8); backdrop-filter: blur(30px) saturate(1.8);
+  border: 1px solid var(--glass-line); box-shadow: 0 30px 80px rgba(0,0,0,.5); animation: ozSpot .26s var(--spring); }
+#device.light #oz-spot .box { background: rgba(246,246,250,.9); }
+html.oz-lite #oz-spot .box { background: var(--glass-solid); -webkit-backdrop-filter: none; backdrop-filter: none; }
+#device.light.oz-lite #oz-spot .box { background: #f6f6fa; }
+@keyframes ozSpot { from { opacity: 0; transform: translateX(-50%) scale(.95); } }
+#oz-spot .in { display: flex; align-items: center; gap: 10px; padding: 0 16px; height: 56px; }
+#oz-spot .in svg { width: 22px; height: 22px; opacity: .6; flex: none; }
+#oz-spot input { flex: 1; min-width: 0; background: none; border: 0; outline: none; font-size: 21px; font-weight: 400; color: inherit; }
+#oz-spot .res { max-height: min(60vh, 440px); overflow-y: auto; border-top: 1px solid var(--line); padding: 6px; }
+#oz-spot .res:empty { display: none; }
+#oz-spot .hd { font-size: 12px; font-weight: 700; opacity: .5; padding: 8px 10px 4px; }
+#oz-spot .r { display: flex; align-items: center; gap: 12px; width: 100%; padding: 6px 10px; border-radius: 9px; text-align: left; min-height: 44px; }
+#oz-spot .r.sel { background: var(--accent); color: #fff; }
+#oz-spot .r .oz-ic { width: 30px; height: 30px; border-radius: 8px; }
+#oz-spot .r .t2 { font-size: 12px; opacity: .6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#oz-spot .r .tx { min-width: 0; flex: 1; }
+#oz-spot .r .t1 { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* ---------- Centrul de control ---------- */
+#oz-cc { position: absolute; inset: 0; z-index: 72; }
+#oz-cc .pn { position: absolute; top: calc(var(--bar) + 6px); right: 8px; width: min(370px, calc(100% - 16px)); max-height: calc(100% - var(--bar) - 20px); overflow-y: auto; padding: 12px; border-radius: 20px;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; color: #fff; scrollbar-width: none;
+  background: rgba(30, 32, 44, .62); -webkit-backdrop-filter: blur(34px) saturate(1.8); backdrop-filter: blur(34px) saturate(1.8);
+  border: 1px solid rgba(255,255,255,.14); box-shadow: 0 30px 80px -10px rgba(0,0,0,.6); transform-origin: top right; animation: ozCC .3s var(--spring); }
+html.oz-lite #oz-cc .pn { background: #20222e; -webkit-backdrop-filter: none; backdrop-filter: none; }
+@keyframes ozCC { from { opacity: 0; transform: scale(.9) translateY(-10px); } }
+#oz-cc.bye .pn { opacity: 0; transform: scale(.95) translateY(-6px); transition: opacity .18s, transform .18s; }
+#oz-cc .c { background: rgba(255,255,255,.1); border-radius: 16px; padding: 10px; min-height: 64px; }
+#oz-cc .c2 { grid-column: span 2; } #oz-cc .c4 { grid-column: span 4; }
+#oz-cc .tg { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 8px; text-align: left; font-size: 12.5px; font-weight: 600; transition: background .2s, transform .15s; }
+#oz-cc .tg:active { transform: scale(.95); }
+#oz-cc .tg i { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.16); transition: background .2s; }
+#oz-cc .tg i svg { width: 18px; height: 18px; }
+#oz-cc .tg.on i { background: var(--accent); }
+#oz-cc .tg small { display: block; font-weight: 400; opacity: .65; font-size: 11.5px; }
+#oz-cc .hd { font-size: 12.5px; font-weight: 700; opacity: .7; margin-bottom: 8px; display: flex; justify-content: space-between; }
+#oz-cc .hd button { color: var(--accent); font-weight: 600; filter: brightness(1.3); }
+#oz-cc .sw { display: flex; flex-wrap: wrap; gap: 8px; }
+#oz-cc .sw button { width: 26px; height: 26px; border-radius: 50%; box-shadow: 0 0 0 2px transparent; transition: transform .2s var(--spring), box-shadow .2s; }
+#oz-cc .sw button.on { box-shadow: 0 0 0 2px #1e2030, 0 0 0 4px #fff; transform: scale(1.08); }
+#oz-cc input[type=range] { width: 100%; accent-color: #fff; height: 26px; }
+#oz-cc .np { display: flex; align-items: center; gap: 10px; }
+#oz-cc .np .tx { flex: 1; min-width: 0; font-size: 13px; }
+#oz-cc .np .tx b { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#oz-cc .np .bt { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; }
+#oz-cc .np .bt:active { background: rgba(255,255,255,.15); }
+#oz-cc .np .bt svg { width: 20px; height: 20px; }
+#oz-cc .nt { padding: 8px 2px; border-top: 1px solid rgba(255,255,255,.08); font-size: 13.5px; animation: ozFade .3s backwards; }
+#oz-cc .nt:first-of-type { border-top: 0; }
+#oz-cc .nt small { opacity: .6; display: block; font-size: 12px; }
+#oz-cc .links { display: flex; gap: 8px; }
+#oz-cc .links button { flex: 1; height: 36px; border-radius: 10px; background: rgba(255,255,255,.1); font-size: 12.5px; font-weight: 600; }
+#oz-cc .links button:active { background: var(--accent); }
+
+/* ---------- Notificări, mesaje scurte, dialoguri ---------- */
+html.oz .banner { left: auto; right: 10px; top: calc(var(--bar) + 8px); width: min(360px, calc(100% - 20px)); border-radius: 16px; padding: 12px 14px; color: var(--fg);
+  background: color-mix(in srgb, var(--glass-solid) 84%, transparent); -webkit-backdrop-filter: blur(28px); backdrop-filter: blur(28px); border: 1px solid var(--glass-line);
+  box-shadow: 0 16px 40px rgba(0,0,0,.4); z-index: 96; animation: ozBanner .5s var(--spring) !important; }
+html.oz-lite .banner { background: var(--glass-solid); -webkit-backdrop-filter: none; backdrop-filter: none; }
+html.oz .banner.bye { transform: translateX(120%); }
+@keyframes ozBanner { from { transform: translateX(110%); opacity: .4; } }
+html.oz .toast { top: auto; bottom: calc(96px + var(--safe-b)); left: 50%; right: auto; transform: translateX(-50%); width: max-content; max-width: calc(100% - 40px); border-radius: 22px; padding: 11px 18px;
+  background: rgba(30, 32, 42, .92); color: #fff; font-size: 14.5px; font-weight: 500; z-index: 95; animation: ozToast .4s var(--spring); box-shadow: 0 12px 30px rgba(0,0,0,.4); }
+html.oz.has-app:not(.wide) .toast { bottom: calc(40px + var(--safe-b)); }
+@keyframes ozToast { from { transform: translate(-50%, 20px) scale(.9); opacity: 0; } }
+html.oz .dialog { z-index: 90; background: rgba(0,0,0,.4); display: grid; place-items: center; padding: 16px; }
+html.oz .dialog .box { width: min(400px, 100%); border-radius: 18px; border-top: 0; padding: 20px; gap: 12px; box-shadow: 0 30px 80px rgba(0,0,0,.5); max-height: 86vh; overflow-y: auto;
+  background: color-mix(in srgb, var(--panel) 92%, transparent); color: var(--fg); animation: ozDlg .3s var(--spring); }
+@keyframes ozDlg { from { transform: scale(.9); opacity: 0; } }
+html.oz .dialog h3 { font-size: 18px; font-weight: 700; }
+html.oz .dialog h3.sub { font-size: 13px; font-weight: 600; text-align: center; }
+html.oz .sheet-it { font-size: 16px; font-weight: 500; border-radius: 10px; padding: 10px 12px; min-height: 44px; background: color-mix(in srgb, var(--fg) 6%, transparent); margin-top: 2px; text-align: center; }
+html.oz .sheet-it:active { background: var(--accent); color: #fff; padding-left: 12px; }
+
+/* ---------- Ecran de blocare ---------- */
+html.oz #lock { background: transparent; z-index: 80; }
+html.oz #lock .lock-bg { background: linear-gradient(180deg, rgba(0,0,0,.12), rgba(0,0,0,.35)); }
+html.oz #lock .lock-bg::after { display: none; }
+html.oz .lock-clock { left: 0; right: 0; bottom: auto; top: 11vh; text-align: center; text-shadow: 0 2px 20px rgba(0,0,0,.25); display: flex; flex-direction: column; }
+html.oz #lk-time { font-size: min(26vw, 124px); font-weight: 700; letter-spacing: -4px; order: 2; opacity: .92; }
+html.oz #lk-day, html.oz #lk-date { font-size: 19px; font-weight: 600; display: inline; margin: 0; }
+html.oz #lk-day { order: 0; } html.oz #lk-date { order: 1; margin-bottom: 4px; }
+html.oz #lk-hint { font-size: 14px; font-weight: 500; }
+html.oz #lk-extra { left: 50%; right: auto; bottom: 110px; transform: translateX(-50%); width: min(360px, calc(100% - 32px)); }
+html.oz #lk-extra div { background: rgba(255,255,255,.16); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); border-radius: 14px; padding: 10px 14px; text-shadow: none; }
+html.oz #login { left: 50%; right: auto; bottom: auto; top: 50%; transform: translate(-50%, -20%); width: min(300px, calc(100% - 40px)); background: none; padding: 0; justify-items: center; gap: 12px; animation: ozFade .4s; }
+html.oz #login h2 { font-size: 20px; font-weight: 700; }
+html.oz #login label { width: 100%; font-size: 0; }
+html.oz #login input { border-radius: 22px; min-height: 42px; text-align: center; background: rgba(255,255,255,.18); border-color: rgba(255,255,255,.25); font-size: 15px;
+  -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); }
+html.oz #login .btn { justify-self: stretch; border-radius: 22px; background: rgba(255,255,255,.9); color: #111; border: 0; min-height: 42px; font-size: 15px; }
+html.oz #lg-err { text-align: center; }
+.oz-av { width: 84px; height: 84px; border-radius: 50%; display: grid; place-items: center; font-size: 38px; font-weight: 600; color: #fff;
+  background: linear-gradient(150deg, color-mix(in srgb, var(--accent) 60%, #fff), var(--accent)); box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+
+/* =====================================================================
+   Aplicațiile Mozaic, în stilul Orizont (aceleași aplicații, alt costum)
+   ===================================================================== */
+html.oz .app-head { padding: 14px 18px 4px; }
+html.oz .app-name { display: none; }
+html.oz .app-head:has(> .app-name:only-child) { display: none; }
+html.oz .app-title { font-size: 28px; font-weight: 750; letter-spacing: -.6px; text-transform: none; margin: 0 0 4px; }
+html.oz .app-title::first-letter { text-transform: uppercase; }
+html.oz .pv-heads { gap: 4px; padding: 10px 14px 6px; -webkit-mask: none; mask: none; }
+html.oz .pv-heads button { font-size: 14px; font-weight: 600; text-transform: none; padding: 7px 14px; border-radius: 999px; line-height: 1.1; color: var(--sub); transition: background .2s, color .2s; }
+html.oz .pv-heads button::first-letter { text-transform: uppercase; }
+html.oz .pv-heads button.on { background: color-mix(in srgb, var(--fg) 13%, transparent); color: var(--fg); }
+html.oz .pv-page { padding: 8px 16px 24px; }
+html.oz .app-body { padding: 6px 16px 24px; }
+html.oz .round { border: 0; background: color-mix(in srgb, var(--fg) 11%, transparent); }
+html.oz .round:active { background: var(--accent); color: #fff; }
+html.oz .btn { border: 0; border-radius: 10px; background: color-mix(in srgb, var(--fg) 12%, transparent); font-weight: 600; font-size: 15px; padding: 8px 18px; min-height: 40px; }
+html.oz .btn.acc, html.oz .btn:active { background: var(--accent); color: #fff; }
+html.oz .appbar { background: color-mix(in srgb, var(--bg) 88%, var(--fg)); border-top: 1px solid var(--line); box-shadow: none !important; gap: 14px; }
+html.oz .appbar .ab .round { width: 38px; height: 38px; }
+html.oz .appbar .ab span { text-transform: none; }
+html.oz .item { border-radius: 12px; }
+html.oz .item .sq { border-radius: 11px; }
+html.oz .item .t1 { font-size: 16px; font-weight: 500; }
+html.oz .note-it { border-left: 0; border-radius: 12px; }
+html.oz .field, html.oz #device .field { border-radius: 10px; border: 1px solid var(--line); background: color-mix(in srgb, var(--fg) 7%, transparent); min-height: 42px; font-size: 16px; padding: 9px 12px; }
+html.oz .field:focus { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 40%, transparent); border-color: var(--accent); }
+html.oz .toggle { width: 46px; height: 28px; border: 0; border-radius: 14px; background: color-mix(in srgb, var(--fg) 20%, transparent); }
+html.oz .toggle i { top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 2px 4px rgba(0,0,0,.3); transition: left .25s var(--spring); }
+html.oz .toggle.on { background: #34c759; }
+html.oz .toggle.on i { left: 21px; }
+html.oz .set-row { font-size: 16px; min-height: 50px; }
+html.oz h4 { font-size: 12.5px; letter-spacing: .05em; }
+html.oz .stat { border-left: 0; border-radius: 14px; }
+html.oz .stat .meter, html.oz .stat .meter i { border-radius: 3px; }
+html.oz .grid3 button { border-radius: 6px; }
+html.oz .colors button { border-radius: 12px; }
+html.oz .colors button.on::after { border-radius: 12px; }
+html.oz .np .art { border-radius: 20px; }
+html.oz .np .t1 { font-weight: 700; font-size: 24px; }
+html.oz .calc .keys button { border-radius: 50px; }
+html.oz .calc .res { font-weight: 300; }
+html.oz .empty, html.oz .es-t { font-weight: 500; }
+html.oz .layer { border-radius: 14px 14px 0 0; }
+html.oz #layers { top: var(--bar); bottom: calc(18px + var(--safe-b)); z-index: 42; }
+html.oz.wide #layers { bottom: 0; }
+html.oz #apps { display: none; }
+html.oz .srch-chip, html.oz .srch-apps button { font-weight: 500; }
+html.oz .srch-apps .sq { border-radius: 12px; }
+html.oz .tile-ctl { display: none; }
+
+@keyframes ozPop { from { transform: scale(.6); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  #oz-wall .blob { animation: none; }
+  .ozw, #oz-dock .di { transition: none !important; }
+}

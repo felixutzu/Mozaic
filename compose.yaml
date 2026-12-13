@@ -1,0 +1,16 @@
+services:
+  mozaic:
+    build: .
+    ports:
+      - "127.0.0.1:8443:8443"
+    environment:
+      APP_USER: admin
+      APP_PASS: ${APP_PASS:?Run sh init.sh first}
+    volumes:
+      - files:/data/home
+      - state:/state
+    shm_size: 256mb
+    init: true
+volumes:
+  files:
+  state:

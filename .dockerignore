@@ -1,0 +1,12 @@
+**
+!Dockerfile
+!package.json
+!server.js
+!browser.js
+!extra.js
+!webproxy.js
+!mods/
+!mods/**
+!public/
+!public/**
+!package-lock.json

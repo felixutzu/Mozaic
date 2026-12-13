@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover,interactive-widget=overlays-content">
+<meta name="theme-color" content="#000000">
+<title>Ludoteca GBA</title>
+<link rel="icon" href="/icon-192.png">
+<link rel="stylesheet" href="joc.css">
+</head>
+<body class="t-noapte">
+<div id="ecran">
+  <div class="rama"><canvas id="canvas" width="240" height="160"></canvas></div>
+  <div class="banda"><i id="led"></i><span id="nume"></span><span id="stare" aria-live="polite"></span></div>
+</div>
+<div id="pad">
+  <div class="decor" aria-hidden="true"><div class="grila"></div><div class="titlu" id="titluDecor"></div><div class="grila"></div></div>
+  <button class="bt umar st" data-b="l">L</button>
+  <button class="bt umar dr" data-b="r">R</button>
+  <div id="zonaCruce" class="zona" aria-label="cruce de direcții">
+    <div id="cruce"><i class="brat c-sus"></i><i class="brat c-jos"></i><i class="brat c-st"></i><i class="brat c-dr"></i><b></b></div>
+  </div>
+  <div id="zonaAB" class="zona">
+    <div id="ab"><button class="bt rotund" data-b="b"><span>B</span></button><button class="bt rotund" data-b="a"><span>A</span></button></div>
+  </div>
+  <div class="jos">
+    <button class="bt pilula" data-b="select">select</button>
+    <button class="bt pilula ic" id="bMeniu" data-actiune aria-label="meniu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <button class="bt pilula ic" id="bRapid" data-actiune aria-label="viteză"><svg viewBox="0 0 24 24"><path d="M3 6l8 6-8 6zM12 6l8 6-8 6z"/></svg></button>
+    <button class="bt pilula" data-b="start">start</button>
+  </div>
+</div>
+<div id="inel"><div id="maner"></div></div>
+<div id="incarcare"><div class="titlu" id="iTitlu">se pregătește…</div><div class="bara"><i id="iBara"></i></div><div class="sub" id="iSub"></div></div>
+<div id="meniu" hidden></div>
+<script type="module" src="joc.js"></script>
+</body>
+</html>

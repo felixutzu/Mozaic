@@ -1,0 +1,148 @@
+/* ===================================================================
+   Mozaic 3.0 — gesturi, insulă, galaxie, aplicații care cresc din plăci
+   =================================================================== */
+#v3bar, #v3edge, #v3back, #v3sw, #v3isl, #v3orb, #v3tour { display: none; }
+
+/* fără bara cu butoane */
+.v3 #nav { display: none !important; }
+.v3 #apps, .v3 #layers { inset: 0; }
+.v3 .app, .v3 .layer { padding-bottom: calc(22px + var(--safe-b)); }
+.v3 .app.in, .v3 .layer.in { animation: none; }
+.v3 .layer.in { animation: v3LayerIn .5s cubic-bezier(.2,.9,.1,1); }
+@keyframes v3LayerIn { from { transform: translateY(50px); opacity: 0; } }
+/* butonul de ecran complet rămâne vizibil și în 3.0 (e singurul din bara de sus) */
+.v3 .app { will-change: clip-path, transform; }
+
+/* bara de gesturi */
+.v3 #v3bar { display: block; position: absolute; left: 0; right: 0; bottom: 0; height: calc(24px + var(--safe-b)); z-index: 47; touch-action: none; cursor: grab; }
+.v3 #v3bar i { position: absolute; left: 50%; bottom: calc(8px + var(--safe-b)); width: 134px; height: 5px; margin-left: -67px; border-radius: 3px;
+  background: rgba(255,255,255,.85); box-shadow: 0 0 0 1px rgba(0,0,0,.15), 0 2px 10px rgba(0,0,0,.35); transition: transform .4s cubic-bezier(.2,1.25,.3,1), width .3s, background .3s; }
+.v3 #v3bar.on i { transform: scaleX(1.15) translateY(-3px); background: #fff; }
+.v3 #device.light #v3bar i { background: rgba(0,0,0,.7); }
+
+/* marginea „înapoi” */
+.v3 #v3edge { display: block; position: absolute; left: 0; top: 60px; bottom: 60px; width: 16px; z-index: 46; touch-action: none; }
+.v3 #v3back { display: grid; place-items: center; position: absolute; left: -56px; width: 52px; height: 52px; border-radius: 50%; z-index: 48; pointer-events: none;
+  background: rgba(20,20,30,.75); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); color: #fff; border: 1px solid rgba(255,255,255,.15);
+  transform: translateX(calc(var(--k, 0) * 72px)) scale(calc(.6 + var(--k, 0) * .4)); opacity: 0; transition: background .2s; }
+.v3 #v3back.show { opacity: 1; }
+.v3 #v3back.ok { background: var(--accent); }
+.v3 #v3back svg { width: 22px; height: 22px; }
+
+/* aplicația care crește din placă */
+.v3-veil { position: absolute; inset: 0; z-index: 99; pointer-events: none; display: grid; place-items: center; color: #fff; }
+.v3-veil svg { width: 64px; height: 64px; filter: drop-shadow(0 6px 20px rgba(0,0,0,.3)); }
+
+/* plăcile: intră din adâncime, tambur la derulare */
+.v3 #tiles { perspective: 900px; transform-style: preserve-3d; }
+.v3 .tile { transition: rotate .2s linear, translate .2s linear, opacity .2s linear, box-shadow .3s; }
+.v3 .tile.in { animation: v3TileIn .9s cubic-bezier(.2,1.1,.3,1) backwards; }
+.v3 .tile.out { animation: none; }
+@keyframes v3TileIn { from { transform: translateZ(-420px) translateY(60px); opacity: 0; } 50% { opacity: 1; } }
+
+/* ---------- teancul de aplicații ---------- */
+.v3 #v3sw { display: block; position: absolute; inset: 0; z-index: 25; pointer-events: none; opacity: 0; transition: opacity .3s; touch-action: none; }
+.v3 #device.v3-sw #v3sw { pointer-events: auto; opacity: 1; }
+.v3 #device.v3-sw #apps { background: rgba(0,0,0,.35); -webkit-backdrop-filter: blur(18px) saturate(140%); backdrop-filter: blur(18px) saturate(140%); perspective: 1400px; }
+.v3 .app.sw-card { border-radius: 34px; overflow: hidden; pointer-events: none; transform-origin: 50% 50%; box-shadow: 0 40px 80px -20px rgba(0,0,0,.8), 0 0 0 1px rgba(255,255,255,.12); clip-path: none !important; }
+.v3 .sw-lbl { position: absolute; left: 0; right: 0; top: 12%; display: flex; align-items: center; justify-content: center; gap: 8px; color: #fff; font-size: 15px; pointer-events: none; text-shadow: 0 1px 8px rgba(0,0,0,.6); }
+.v3 .sw-lbl .sq { width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; }
+.v3 .sw-lbl .sq svg { width: 15px; height: 15px; color: #fff; }
+.v3 .sw-empty { position: absolute; inset: 0; display: none; place-items: center; color: rgba(255,255,255,.7); font-size: 22px; font-weight: 200; }
+.v3 #v3sw.none .sw-empty { display: grid; }
+.v3 #v3sw.none { background: rgba(0,0,0,.4); }
+.v3 .sw-hint { position: absolute; left: 0; right: 0; bottom: calc(40px + var(--safe-b)); text-align: center; color: rgba(255,255,255,.6); font-size: 12px; }
+
+/* ---------- insula ---------- */
+.v3 #v3isl { display: block; position: absolute; top: 5px; left: 50%; z-index: 56; transform: translateX(-50%); width: 96px; height: 30px; border-radius: 20px;
+  background: #000; color: #fff; overflow: hidden; cursor: pointer; box-shadow: 0 6px 24px -6px rgba(0,0,0,.6);
+  transition: width .55s cubic-bezier(.2,1.2,.3,1), height .55s cubic-bezier(.2,1.2,.3,1), border-radius .5s cubic-bezier(.2,1.2,.3,1), top .4s; }
+.v3 #v3isl.wide { width: 190px; }
+.v3 #v3isl[data-mode="msg"] { width: min(92%, 380px); height: auto; min-height: 30px; border-radius: 22px; }
+.v3 #v3isl[data-mode="open"] { width: min(94%, 400px); height: 156px; border-radius: 34px; top: 8px; }
+.v3 #v3isl.pulse { animation: islPulse .6s cubic-bezier(.2,1.2,.3,1); }
+@keyframes islPulse { 30% { transform: translateX(-50%) scale(1.06); } }
+.isl-idle { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 0 12px; font-size: 13px; transition: opacity .2s; }
+.isl-idle .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+.isl-idle .tt { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 130px; }
+.isl-idle .tt.sm { opacity: .85; }
+.isl-body { position: absolute; inset: 0; padding: 14px 18px; opacity: 0; transition: opacity .25s; pointer-events: none; }
+.v3 #v3isl[data-mode="msg"] .isl-body, .v3 #v3isl[data-mode="open"] .isl-body { position: relative; opacity: 1; pointer-events: auto; transition-delay: .12s; }
+.v3 #v3isl[data-mode="msg"] .isl-idle, .v3 #v3isl[data-mode="open"] .isl-idle { opacity: 0; pointer-events: none; }
+.v3 #v3isl[data-mode="msg"] .isl-body { padding: 10px 18px; }
+.isl-msg { font-size: 14px; line-height: 1.35; text-align: center; }
+.isl-msg .prog { height: 3px; background: rgba(255,255,255,.25); border-radius: 2px; margin-top: 8px; overflow: hidden; }
+.isl-msg .prog i { display: block; height: 100%; background: var(--accent); }
+.eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 14px; }
+.eq i { width: 3px; background: var(--accent); border-radius: 2px; animation: eq 1s ease-in-out infinite; height: 40%; }
+.eq i:nth-child(2) { animation-delay: -.3s; } .eq i:nth-child(3) { animation-delay: -.6s; } .eq i:nth-child(4) { animation-delay: -.15s; }
+.eq.big { height: 26px; } .eq.big i { width: 4px; }
+.eq.off i { animation: none; height: 20%; }
+@keyframes eq { 0%, 100% { height: 25%; } 50% { height: 100%; } }
+.i-row { display: flex; align-items: center; gap: 12px; }
+.i-row .art { width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; flex: none; }
+.i-row .art svg { width: 26px; height: 26px; color: #fff; }
+.i-tx { flex: 1; min-width: 0; }
+.i-t1 { font-size: 17px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.i-t2 { font-size: 13px; color: rgba(255,255,255,.6); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.i-ctl { display: flex; justify-content: space-around; margin-top: 14px; gap: 8px; }
+.i-ctl .ib { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.1); }
+.i-ctl .ib svg { width: 20px; height: 20px; }
+.i-ctl .ib.txt { width: auto; padding: 0 14px; border-radius: 23px; font-size: 13px; }
+.i-ctl .ib:active { background: var(--accent); }
+.v3 #status #st-time { margin-left: auto; }
+
+/* ---------- galaxia ---------- */
+.v3 #v3orb { display: block; position: absolute; inset: 0; z-index: 35; pointer-events: none; opacity: 0; transition: opacity .35s;
+  background: radial-gradient(circle at 50% 45%, rgba(40,40,80,.35), rgba(0,0,0,.75) 70%); -webkit-backdrop-filter: blur(24px) saturate(150%); backdrop-filter: blur(24px) saturate(150%); }
+.v3 #device.v3-orb #v3orb { pointer-events: auto; opacity: 1; }
+.v3 #device.v3-orb #home { transform: scale(.9); filter: blur(3px); transition: transform .6s cubic-bezier(.2,.9,.1,1), filter .4s; }
+.v3 #home { transition: transform .5s cubic-bezier(.2,.9,.1,1), filter .4s; }
+.orb-title { position: absolute; top: 58px; left: 0; right: 0; text-align: center; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,.6); }
+.orb-stage { position: absolute; left: 0; right: 0; top: 0; bottom: 110px; touch-action: none; }
+.orb-ic { position: absolute; left: 50%; top: 50%; display: flex; flex-direction: column; align-items: center; gap: 5px; will-change: transform, opacity; }
+.orb-ic .b { width: 50px; height: 50px; border-radius: 16px; display: grid; place-items: center; color: #fff;
+  background: radial-gradient(circle at 30% 25%, color-mix(in srgb, var(--c) 60%, #fff), var(--c) 55%, color-mix(in srgb, var(--c) 70%, #000));
+  box-shadow: 0 10px 24px -8px color-mix(in srgb, var(--c) 70%, #000), inset 0 1px 0 rgba(255,255,255,.35); transition: box-shadow .3s; }
+.orb-ic .b svg { width: 24px; height: 24px; }
+.orb-ic .n { font-size: 11px; color: #fff; white-space: nowrap; opacity: 0; transition: opacity .25s; text-shadow: 0 1px 6px rgba(0,0,0,.7); }
+.orb-ic.front .n { opacity: 1; }
+.orb-ic.front .b { box-shadow: 0 0 0 2px rgba(255,255,255,.35), 0 0 30px color-mix(in srgb, var(--c) 70%, transparent); }
+.orb-bottom { position: absolute; left: 18px; right: 18px; bottom: calc(44px + var(--safe-b)); }
+.orb-in { width: 100%; height: 50px; border-radius: 25px; border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.1); color: #fff; padding: 0 22px; font-size: 17px; outline: none;
+  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+.orb-in::placeholder { color: rgba(255,255,255,.5); }
+.orb-in:focus { border-color: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 25%, transparent); }
+
+/* ---------- ghidul ---------- */
+.v3 #v3tour { display: block; position: absolute; left: 14px; right: 14px; bottom: calc(40px + var(--safe-b)); z-index: 70; padding: 22px 20px 18px; border-radius: 28px;
+  background: rgba(14,14,24,.82); -webkit-backdrop-filter: blur(30px) saturate(160%); backdrop-filter: blur(30px) saturate(160%); color: #fff; border: 1px solid rgba(255,255,255,.12);
+  box-shadow: 0 30px 80px -20px rgba(0,0,0,.8); animation: v2Sheet .6s cubic-bezier(.2,1.2,.3,1); }
+.v3 #v3tour.bye { transition: transform .35s, opacity .35s; transform: translateY(40px); opacity: 0; }
+#v3tour .tt { font-size: 30px; font-weight: 200; }
+#v3tour .dd { font-size: 15px; color: rgba(255,255,255,.75); margin: 8px 0 14px; line-height: 1.45; }
+#v3tour .dots { display: flex; gap: 6px; margin-bottom: 14px; }
+#v3tour .dots i { width: 6px; height: 6px; border-radius: 3px; background: rgba(255,255,255,.3); transition: width .3s; }
+#v3tour .dots i.on { width: 20px; background: var(--accent); }
+
+/* ---------- bară de butoane jos (implicit) ---------- */
+.v3.v3bara #nav { display: flex !important; }
+.v3.v3bara #v3bar, .v3.v3bara #v3edge { display: none; }
+.v3.v3bara .app, .v3.v3bara .layer { padding-bottom: calc(74px + var(--safe-b)); }
+.v3.v3bara #tile-bar { bottom: calc(70px + var(--safe-b)); }
+
+/* ---------- poziția insulei (mereu sub zona sigură de sus) ---------- */
+.v3 #v3isl { top: calc(5px + env(safe-area-inset-top, 0px)); }
+.v3 #v3isl[data-mode="open"] { top: calc(8px + env(safe-area-inset-top, 0px)); }
+.v3.v3i-stanga #v3isl { left: 10px; transform: none; }
+.v3.v3i-stanga #v3isl.pulse { animation-name: islPulseL; }
+@keyframes islPulseL { 30% { transform: scale(1.06); } }
+.v3.v3i-stanga #v3isl[data-mode="msg"], .v3.v3i-stanga #v3isl[data-mode="open"] { width: min(calc(100% - 20px), 380px); }
+.v3.v3i-jos #v3isl, .v3.v3i-jos #v3isl[data-mode="open"] { top: auto; bottom: calc(var(--safe-b) + 44px); }
+.v3.v3i-jos.v3bara #v3isl, .v3.v3i-jos.v3bara #v3isl[data-mode="open"] { bottom: calc(var(--safe-b) + 76px); }
+.v3.v3i-ascunsa #v3isl { display: none; }
+
+/* alegerea insulei în setări */
+.as-seg3 { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
+.as-seg3 button { min-height: 36px; padding: 0 10px; border: 2px solid var(--line); font-size: 14px; }
+.as-seg3 button.on { border-color: var(--accent); background: var(--accent); color: #fff; }
